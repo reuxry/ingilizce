@@ -1,0 +1,3644 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#F7F6F2" />
+  <title>Sıfırdan İngilizce — Günlük Mobil Cep Kursu</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: 'rgb(var(--c-canvas) / <alpha-value>)',
+            surface: 'rgb(var(--c-surface) / <alpha-value>)',
+            ink: 'rgb(var(--c-ink) / <alpha-value>)',
+            muted: 'rgb(var(--c-muted) / <alpha-value>)',
+            line: 'rgb(var(--c-line) / <alpha-value>)',
+            brand: {
+              DEFAULT: 'rgb(var(--c-brand) / <alpha-value>)',
+              dark: 'rgb(var(--c-brand-dark) / <alpha-value>)',
+              soft: 'rgb(var(--c-brand-soft) / <alpha-value>)',
+              border: 'rgb(var(--c-brand-border) / <alpha-value>)'
+            },
+            accent: {
+              DEFAULT: 'rgb(var(--c-accent) / <alpha-value>)',
+              soft: 'rgb(var(--c-accent-soft) / <alpha-value>)',
+              text: 'rgb(var(--c-accent-text) / <alpha-value>)'
+            },
+            ok: {
+              DEFAULT: 'rgb(var(--c-ok) / <alpha-value>)',
+              soft: 'rgb(var(--c-ok-soft) / <alpha-value>)'
+            },
+            err: {
+              DEFAULT: 'rgb(var(--c-err) / <alpha-value>)',
+              soft: 'rgb(var(--c-err-soft) / <alpha-value>)'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --c-outer: #ECEAE3;
+      --c-canvas: 247 246 242;
+      --c-surface: 255 255 255;
+      --c-ink: 20 23 26;
+      --c-muted: 82 91 102;
+      --c-line: 228 226 220;
+      --c-brand: 15 118 110;
+      --c-brand-dark: 17 94 89;
+      --c-brand-soft: 230 244 241;
+      --c-brand-border: 153 213 203;
+      --c-accent: 217 119 6;
+      --c-accent-soft: 254 243 199;
+      --c-accent-text: 146 64 14;
+      --c-ok: 21 128 61;
+      --c-ok-soft: 220 252 231;
+      --c-err: 220 38 38;
+      --c-err-soft: 254 226 226;
+    }
+
+    html.dark {
+      --c-outer: #090B0E;
+      --c-canvas: 15 18 22;
+      --c-surface: 24 29 35;
+      --c-ink: 241 245 249;
+      --c-muted: 154 166 181;
+      --c-line: 43 51 61;
+      --c-brand: 15 118 110;
+      --c-brand-dark: 45 212 191;
+      --c-brand-soft: 18 46 45;
+      --c-brand-border: 30 92 88;
+      --c-accent: 245 158 11;
+      --c-accent-soft: 56 38 14;
+      --c-accent-text: 252 211 77;
+      --c-ok: 74 222 128;
+      --c-ok-soft: 20 51 34;
+      --c-err: 248 113 113;
+      --c-err-soft: 59 22 25;
+      color-scheme: dark;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--c-outer);
+      color: rgb(var(--c-ink));
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-shell {
+      min-height: 100dvh;
+      max-width: 430px;
+      margin: 0 auto;
+      background-color: rgb(var(--c-canvas));
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 0 1px rgba(20, 23, 26, 0.06), 0 16px 40px rgba(20, 23, 26, 0.08);
+      transition: background-color 0.2s ease;
+    }
+
+    html.dark .app-shell {
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    html.dark .bg-ink.text-white {
+      color: #0F1216 !important;
+    }
+    html.dark .bg-white {
+      background-color: rgb(var(--c-surface)) !important;
+    }
+    html.dark .is-speaking {
+      background-color: rgb(var(--c-brand-soft)) !important;
+      border-color: rgb(var(--c-brand-dark)) !important;
+    }
+
+    @media (max-width: 440px) {
+      html, body {
+        background-color: rgb(var(--c-canvas));
+      }
+      .app-shell {
+        max-width: 100%;
+        box-shadow: none;
+      }
+    }
+
+    .safe-top {
+      padding-top: calc(12px + var(--safe-top));
+    }
+    .safe-bottom {
+      padding-bottom: calc(10px + var(--safe-bottom));
+    }
+    .main-scroll {
+      flex: 1;
+      padding-bottom: calc(88px + var(--safe-bottom));
+    }
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+    .tap-btn {
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+      touch-action: manipulation;
+    }
+    .tap-btn:active {
+      transform: scale(0.97);
+    }
+    @keyframes speakPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(15, 118, 110, 0); }
+    }
+    .is-speaking {
+      animation: speakPulse 1s infinite;
+      border-color: #0F766E !important;
+      background-color: #E6F4F1 !important;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up {
+      animation: fadeUp 0.2s ease-out;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="font-sans text-ink">
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-canvas/95 backdrop-blur-md border-b border-line safe-top px-4 pb-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-brand text-white flex items-center justify-center font-bold text-sm shrink-0">
+            EN
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-[15px] font-bold leading-tight truncate">Sıfırdan İngilizce</h1>
+            <p class="text-[12px] text-muted leading-tight truncate" id="headerSubtitle">Yurtdışı Hedefi • Günlük Cep Kursu</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="btnToggleTheme"
+            type="button"
+            aria-label="Karanlık veya aydınlık modu değiştir"
+            title="Tema Değiştir"
+            class="tap-btn h-9 w-9 rounded-lg border border-line bg-surface text-sm flex items-center justify-center"
+          >
+            <span id="themeIcon" aria-hidden="true">🌙</span>
+          </button>
+
+          <button
+            id="btnTogglePhonetic"
+            type="button"
+            aria-label="Türkçe okunuş ipuçlarını aç veya kapat"
+            title="Okunuş İpucu"
+            class="tap-btn h-9 px-2.5 rounded-lg border border-line bg-surface text-xs font-semibold text-ink flex items-center gap-1"
+          >
+            <span id="phoneticIcon">Aa</span>
+          </button>
+
+          <button
+            id="btnToggleSound"
+            type="button"
+            aria-label="Sitenin sesini aç veya kapat"
+            class="tap-btn h-9 px-2.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5"
+          >
+            <span id="soundIcon" aria-hidden="true">🔊</span>
+            <span id="soundLabel">Ses Açık</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Stats Bar -->
+      <div class="mt-2.5 flex items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-accent-soft text-accent-text font-semibold">
+            <span aria-hidden="true">🔥</span> <span id="statStreak">0</span> gün seri
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-brand-soft text-brand-dark font-semibold">
+            <span aria-hidden="true">⚡</span> <span id="statXp">0</span> XP
+          </span>
+        </div>
+        <button
+          id="btnOpenSettings"
+          type="button"
+          aria-label="Ayarlar ve ilerleme seçenekleri"
+          class="tap-btn text-muted hover:text-ink font-medium px-2 py-1 rounded-md"
+        >
+          Ayarlar ⚙
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Content -->
+    <main id="mainContent" class="main-scroll px-4 pt-4" aria-live="polite"></main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav
+      id="bottomNav"
+      aria-label="Ana menü"
+      class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-30 bg-surface/95 backdrop-blur-md border-t border-line safe-bottom px-2 pt-2"
+    >
+      <div class="grid grid-cols-4 gap-1">
+        <button type="button" data-tab="roadmap" class="nav-tab tap-btn flex flex-col items-center justify-center py-1.5 rounded-lg text-[11px] font-semibold">
+          <span class="text-lg leading-none mb-1" aria-hidden="true">🗺️</span>
+          <span>Dersler</span>
+        </button>
+        <button type="button" data-tab="plan" class="nav-tab tap-btn flex flex-col items-center justify-center py-1.5 rounded-lg text-[11px] font-semibold">
+          <span class="text-lg leading-none mb-1" aria-hidden="true">📅</span>
+          <span>30 Gün</span>
+        </button>
+        <button type="button" data-tab="review" class="nav-tab tap-btn relative flex flex-col items-center justify-center py-1.5 rounded-lg text-[11px] font-semibold">
+          <span class="text-lg leading-none mb-1" aria-hidden="true">🎯</span>
+          <span>Tekrar</span>
+          <span id="reviewBadge" class="hidden absolute top-1 right-4 min-w-[16px] h-4 px-1 rounded-full bg-err text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+        <button type="button" data-tab="dictionary" class="nav-tab tap-btn flex flex-col items-center justify-center py-1.5 rounded-lg text-[11px] font-semibold">
+          <span class="text-lg leading-none mb-1" aria-hidden="true">📖</span>
+          <span>Cep Sözlük</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div
+      id="toast"
+      role="status"
+      aria-live="polite"
+      class="pointer-events-none fixed left-1/2 -translate-x-1/2 bottom-24 z-50 max-w-[380px] w-[calc(100%-32px)] opacity-0 translate-y-2 transition-all duration-200"
+    >
+      <div id="toastInner" class="bg-ink text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg text-center"></div>
+    </div>
+
+    <!-- In-Page Modal -->
+    <div id="modalBackdrop" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-4">
+      <div id="modalCard" role="dialog" aria-modal="true" class="w-full max-w-[400px] bg-surface rounded-2xl border border-line p-5 shadow-xl fade-up max-h-[85dvh] overflow-y-auto">
+        <div class="flex items-center justify-between mb-3">
+          <h2 id="modalTitle" class="text-base font-bold text-ink">Ayarlar</h2>
+          <button id="btnCloseModal" type="button" aria-label="Pencereyi kapat" class="tap-btn w-8 h-8 rounded-lg bg-canvas text-muted flex items-center justify-center font-bold">✕</button>
+        </div>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       MODÜL 0: ÜNİTE 0 — BAŞLAMADAN ÖNCE 60 SANİYELİK ISINMA (WARMUP)
+       Sıfırın sıfırı biri için "İngilizce neden yazıldığı gibi okunmaz?" şokunu
+       ilk dakikadan kıran mini rehber.
+       ========================================================================= */
+    const WARMUP_RULES = [
+      {
+        title: '1. İngilizce yazıldığı gibi okunmaz — normaldir!',
+        desc: 'Türkçede her harfi gördüğümüz gibi okuruz. İngilizcede öyle değil. Mesela "PH" yan yana gelince "F" diye okunur. Hiç ezberleme, sadece 🔊 butonuna basıp kulağınla alış.',
+        exampleEn: 'Phone',
+        examplePh: 'Fon (Telefon)'
+      },
+      {
+        title: '2. Tek başına büyük "I" harfi = BEN (Ay)',
+        desc: 'Cümle içinde tek başına büyük "I" gördüğün her yerde o "Ben" demektir ve "Ay" diye okunur. (I am = Ben ...yim, I want = Ben istiyorum).',
+        exampleEn: 'I am ready',
+        examplePh: 'Ay em re-di (Hazırım)'
+      },
+      {
+        title: '3. "Sen" ve "Siz" ayrımı YOK!',
+        desc: 'İster patronunla konuş ister arkadaşınla: herkese sadece "YOU" (Yu) dersin. Kibarlık eki derdi sıfır.',
+        exampleEn: 'Thank you',
+        examplePh: 'Tenk yu (Teşekkür ederim)'
+      },
+      {
+        title: '4. Küçük kelimeler: "a" (bir) ve "the" (o belli şey)',
+        desc: 'Tek bir şeyden bahsederken başına "a" koyarlar: "a coffee" (bir kahve), "a lighter" (bir çakmak). İkinizin de bildiği belli bir şeyse "the" gelir: "the screen" (ekran).',
+        exampleEn: 'A coffee, please',
+        examplePh: 'E ko-fi pliiz (Bir kahve lütfen)'
+      }
+    ];
+
+    /* =========================================================================
+       MODÜL 1: MÜFREDAT VERİSİ (CURRICULUM)
+       Her ünitede 10 kelime — etkinlik ve diyaloglarda ÖĞRETİLMEMİŞ kelime yok!
+       ========================================================================= */
+    const CURRICULUM = [
+      {
+        id: 'u1',
+        number: 1,
+        title: 'Hayatta Kalma & İlk Temas',
+        subtitle: 'İlk günden konuşmaya başla',
+        emoji: '👋',
+        estimatedMin: 10,
+        logicCard: {
+          headline: 'Önce kafayı rahatlat: Gramer yok, panik yok!',
+          intro: 'İngilizce öğrenirken yapılan en büyük hata ilk günden kural ezberlemek. Şu 3 altın gerçeği bil, gerisi çorap söküğü gibi gelir:',
+          points: [
+            {
+              title: '1. Sihirli kelime: PLEASE (Pliiz)',
+              text: 'Hangi kelimenin sonuna "please" koyarsan anında kibar bir cümle olur. "Slowly, please" (Yavaş lütfen) = 10 numara İngilizce.'
+            },
+            {
+              title: '2. Kibar hayır: NO, THANK YOU',
+              text: 'Tek başına "No" biraz sert durabilir. İstemiyorsan "No, thank you" (Hayır, teşekkürler) de, herkes bayılır.'
+            },
+            {
+              title: '3. Anlamadığında hiç utanma',
+              text: 'Karşıdaki hızlı konuşursa direkt "Sorry, I don\'t understand. Slowly, please." de. Herkes anlar ve yavaşlar.'
+            }
+          ],
+          formulaTable: {
+            title: 'Kibar İletişim Formülü',
+            rows: [
+              { label: 'Dikkat Çek', en: 'Excuse me, ...', tr: 'Affedersiniz, ...' },
+              { label: 'Kibar İste', en: '... , please.', tr: '... , lütfen.' },
+              { label: 'Kibar Reddet', en: 'No, thank you.', tr: 'Hayır, teşekkür ederim.' }
+            ]
+          },
+          audioExamples: [
+            { en: 'Excuse me, slowly please.', ph: 'Eks-kyuz mi, slov-li pliiz.', tr: 'Affedersiniz, yavaş lütfen.' },
+            { en: "Sorry, I don't understand.", ph: 'So-ri, ay dont an-dır-stend.', tr: 'Kusura bakma, anlamadım.' },
+            { en: 'No, thank you. See you!', ph: 'No, tenk yu. Si yu!', tr: 'Hayır, teşekkürler. Görüşürüz!' }
+          ],
+          commonMistake: {
+            wrong: 'Sorry! (birine seslenirken)',
+            wrongMeaning: 'Sadece özür dilerken kullanılır, yol isterken tuhaf durur.',
+            right: 'Excuse me!',
+            rightNote: 'Birine seslenirken, bir şey sorarken veya kalabalıktan geçerken hep "Excuse me" de.'
+          },
+          proTip: 'İpucu: Aşağıdaki örneklere 🔊 basıp 2 kez yüksek sesle tekrar et, sonra kelime kartlarına geç.'
+        },
+        words: [
+          { id: 'u1_w1', en: 'Hello', tr: 'Merhaba', ph: 'He-lo', note: 'Her yerde, herkese gider. Daha samimi hali: Hi (Hay).' },
+          { id: 'u1_w2', en: 'Good morning', tr: 'Günaydın', ph: 'Gud mor-ning', note: 'Sabah işe giderken veya otelde kahvaltıda.' },
+          { id: 'u1_w3', en: 'Thank you', tr: 'Teşekkür ederim', ph: 'Tenk yu', note: 'Kısaca "Thanks" (Tenks) de diyebilirsin.' },
+          { id: 'u1_w4', en: 'Please', tr: 'Lütfen', ph: 'Pliiz', note: 'Bir şey isterken cümlenin sonuna yapıştır.' },
+          { id: 'u1_w5', en: 'Excuse me', tr: 'Affedersiniz / Pardon', ph: 'Eks-kyuz mi', note: 'Birine seslenirken veya kalabalıkta yol isterken.' },
+          { id: 'u1_w6', en: 'Sorry', tr: 'Özür dilerim / Kusura bakma', ph: 'So-ri', note: 'Birine çarptığında veya yanlış anladığında.' },
+          { id: 'u1_w7', en: 'Yes / No', tr: 'Evet / Hayır', ph: 'Yes / No', note: 'En temel iki kelime. Kibar hayır: No, thank you.' },
+          { id: 'u1_w8', en: "I don't understand", tr: 'Anlamadım', ph: 'Ay dont an-dır-stend', note: 'Yurtdışında en çok hayat kurtaran cümle!' },
+          { id: 'u1_w9', en: 'Slowly, please', tr: 'Yavaş lütfen', ph: 'Slov-li pliiz', note: 'Hızlı konuşan birini frenlemek için.' },
+          { id: 'u1_w10', en: 'See you', tr: 'Görüşürüz', ph: 'Si yu', note: 'Ayrılırken "Bye" (Bay) veya "See you" dersin.' }
+        ],
+        sentenceBuilders: [
+          {
+            prompt: 'Birine "Affedersiniz, anlamadım" de:',
+            answer: ['Excuse me,', "I don't understand"],
+            pool: ["I don't understand", 'Excuse me,', 'Good morning', 'See you'],
+            spoken: "Excuse me, I don't understand.",
+            wordRef: 'u1_w8'
+          },
+          {
+            prompt: 'Hızlı konuşan birine "Yavaş lütfen, teşekkür ederim" de:',
+            answer: ['Slowly, please.', 'Thank you'],
+            pool: ['Thank you', 'Sorry', 'Slowly, please.', 'Hello'],
+            spoken: 'Slowly, please. Thank you.',
+            wordRef: 'u1_w9'
+          },
+          {
+            prompt: 'Sabah karşılaştığın birine "Günaydın, görüşürüz" de:',
+            answer: ['Good morning,', 'See you'],
+            pool: ['See you', 'Good morning,', 'No', 'Excuse me'],
+            spoken: 'Good morning, see you!',
+            wordRef: 'u1_w2'
+          }
+        ],
+        scenarios: [
+          {
+            question: 'Yurtdışında markette kasiyer sana çok hızlı bir şey söyledi, hiçbir şey anlamadın. Ne dersin?',
+            options: [
+              { text: "Sorry, I don't understand. Slowly, please.", isCorrect: true, feedback: 'Tam isabet! Hem kibar hem net. Karşıdaki hemen yavaşlar.' },
+              { text: 'Good morning, see you.', isCorrect: false, feedback: 'Bu "Günaydın, görüşürüz" demek — kasiyer şaşırır :)' },
+              { text: 'Yes, thank you.', isCorrect: false, feedback: 'Anlamadan "Evet teşekkürler" dersen neye onay verdiğini bilemezsin!' }
+            ],
+            wordRef: 'u1_w8'
+          },
+          {
+            question: 'Kalabalık bir caddede önündeki kişinin kenara çekilmesini rica edeceksin. Hangisi?',
+            options: [
+              { text: 'Excuse me, please.', isCorrect: true, feedback: 'Aynen! Yol isterken veya dikkat çekerken hep "Excuse me" kullanılır.' },
+              { text: 'See you!', isCorrect: false, feedback: '"See you" ayrılırken "Görüşürüz" demek.' },
+              { text: 'Good morning.', isCorrect: false, feedback: 'Bu sadece günaydın demek, yol istemez.' }
+            ],
+            wordRef: 'u1_w5'
+          },
+          {
+            question: 'Biri sana bir şey ikram etti ama istemiyorsun. Kibar reddetme hangisi?',
+            options: [
+              { text: 'No, thank you.', isCorrect: true, feedback: 'Süper! Tek başına "No" biraz sert durabilir, "No, thank you" çok kibar.' },
+              { text: "I don't understand.", isCorrect: false, feedback: 'Bu "Anlamadım" demek.' },
+              { text: 'Slowly, please.', isCorrect: false, feedback: 'Bu "Yavaş lütfen" demek.' }
+            ],
+            wordRef: 'u1_w7'
+          }
+        ],
+        dialogue: {
+          title: 'Yurtdışında İlk Sabah',
+          setting: 'Kaldığın yerin kapısında komşun Alex ile karşılaşıyorsun.',
+          avatar: '🧑🏻',
+          partnerName: 'Alex',
+          steps: [
+            {
+              partnerDisplay: 'Good morning! Hello!',
+              partnerRate: 0.95,
+              partnerPh: 'Gud mor-ning! He-lo!',
+              partnerTr: 'Günaydın! Merhaba!',
+              choices: [
+                { en: 'Good morning! Hello!', ph: 'Gud mor-ning! He-lo!', tr: 'Günaydın! Merhaba!', isCorrect: true },
+                { en: 'Sorry, see you.', ph: 'So-ri, si yu.', tr: 'Özür dilerim, görüşürüz.', isCorrect: false, hint: 'Karşıdaki günaydın dedi, aynı şekilde karşılık ver.' }
+              ]
+            },
+            {
+              partnerDisplay: 'Did you sleep well and are you ready for a busy day today?',
+              partnerRate: 1.32,
+              partnerPh: '(Çok hızlı konuştu...)',
+              partnerTr: '(İyi uyudun mu, bugün yoğun bir güne hazır mısın? — çok hızlı söyledi)',
+              choices: [
+                { en: "Sorry, I don't understand. Slowly, please.", ph: 'So-ri, ay dont an-dır-stend. Slov-li pliiz.', tr: 'Kusura bakma, anlamadım. Yavaş lütfen.', isCorrect: true },
+                { en: 'Excuse me, hello.', ph: 'Eks-kyuz mi, he-lo.', tr: 'Affedersiniz, merhaba.', isCorrect: false, hint: 'Hızlı konuştuğunda anlamadığını söyleyip yavaşlamasını iste.' }
+              ]
+            },
+            {
+              partnerDisplay: 'Oh, sorry! No problem. See you!',
+              partnerRate: 0.85,
+              partnerPh: 'O, so-ri! No prab-lım. Si yu!',
+              partnerTr: 'Ah, kusura bakma! Sorun değil. Görüşürüz!',
+              choices: [
+                { en: 'Thank you! See you!', ph: 'Tenk yu! Si yu!', tr: 'Teşekkürler! Görüşürüz!', isCorrect: true },
+                { en: 'No, please.', ph: 'No, pliiz.', tr: 'Hayır, lütfen.', isCorrect: false, hint: 'Teşekkür edip görüşürüz diyerek vedalaş.' }
+              ]
+            }
+          ]
+        }
+      },
+
+      {
+        id: 'u2',
+        number: 2,
+        title: '"Ben / Bu / Şu" ile İlk Cümleler',
+        subtitle: 'Sıfır gramer jargonuyla cümle kurma',
+        emoji: '🧩',
+        estimatedMin: 12,
+        logicCard: {
+          headline: 'İngilizcede cümle kurmanın 3 parçalı sırrı',
+          intro: 'Okulda buna "to be fiili" deyip kafamızı karıştırıyorlardı. O ismi çöpe at. Mantık çocuk oyuncağı:',
+          points: [
+            {
+              title: '1. Kendinden bahsederken: I AM (Ay em)',
+              text: 'Türkçede "Ben iyiyim" derken sonuna "-im" ekliyoruz. İngilizcede o ek başta durur: I am from Turkey (Türkiyeliyim).'
+            },
+            {
+              title: '2. Bir şeyi gösterirken: THIS IS (Dis iz) veya IT IS (İt iz)',
+              text: 'Elindeki telefonu gösterip "Bu iyi" demek için: This is good. "Bu bozuk" demek için: It is broken.'
+            },
+            {
+              title: '3. Olumsuz yapmak + 3 minik bağlaç',
+              text: 'NOT = değil ("It is not broken" = Bozuk değil). Ayrıca: MY = benim, AND = ve, BUT = ama. Bu kadar!'
+            }
+          ],
+          formulaTable: {
+            title: 'Olumlu → Olumsuz → Soru Dönüşümü',
+            rows: [
+              { label: 'Olumlu (+)', en: 'It is good.', tr: 'Bu iyi.' },
+              { label: 'Olumsuz (-)', en: 'It is NOT good.', tr: 'Bu iyi değil.' },
+              { label: 'Soru (?)', en: 'IS it good?', tr: 'Bu iyi mi? (IS başa gelir!)' }
+            ]
+          },
+          audioExamples: [
+            { en: 'I am from Turkey.', ph: 'Ay em from Tör-ki.', tr: 'Türkiyeliyim.' },
+            { en: 'It is old, but it is good.', ph: 'İt iz old, bat it iz gud.', tr: 'Eski ama iyi.' },
+            { en: 'It is not broken.', ph: 'İt iz nat bro-kın.', tr: 'Bu bozuk değil.' }
+          ],
+          commonMistake: {
+            wrong: 'I am broken.',
+            wrongMeaning: '"Ben bozuğum / kırığım" demiş olursun!',
+            right: 'It is broken.',
+            rightNote: 'Kendinden bahsederken "I am", eşya veya cihazdan bahsederken hep "It is" veya "This is" kullan.'
+          },
+          proTip: 'Soru yapmak çocuk oyuncağı: "It is new" (Yeni) → IS kelimesini başa al → "Is it new?" (Yeni mi?).'
+        },
+        words: [
+          { id: 'u2_w1', en: 'I am ...', tr: 'Ben ...yim', ph: 'Ay em', note: 'Örn: I am ready (Hazırım), I am good (İyiyim).' },
+          { id: 'u2_w2', en: 'My name is ...', tr: 'Benim adım ...', ph: 'May neym iz', note: 'My = Benim. Kendini tanıtırken ilk cümlen.' },
+          { id: 'u2_w3', en: 'I am from Turkey', tr: 'Türkiyeliyim', ph: 'Ay em from Tör-ki', note: 'Yurtdışında en çok sorulan sorunun cevabı.' },
+          { id: 'u2_w4', en: 'This is ...', tr: 'Bu ...dir', ph: 'Dis iz', note: 'Bir şeyi parmağınla gösterirken: This is good.' },
+          { id: 'u2_w5', en: 'It is good', tr: 'Bu iyi / Güzel', ph: 'İt iz gud', note: 'Beğendiğin her şey için kullanabilirsin.' },
+          { id: 'u2_w6', en: 'It is broken', tr: 'Bu bozuk / kırık', ph: 'İt iz bro-kın', note: 'Telefon, ekran, parça... çalışmayan her şey için.' },
+          { id: 'u2_w7', en: 'It is not good', tr: 'Bu iyi değil', ph: 'İt iz nat gud', note: 'NOT kelimesi cümleyi anında "değil" yapar.' },
+          { id: 'u2_w8', en: 'New / Old', tr: 'Yeni / Eski', ph: 'Nyu / Old', note: 'Örn: It is new (Bu yeni), It is old (Bu eski).' },
+          { id: 'u2_w9', en: 'Big / Small', tr: 'Büyük / Küçük', ph: 'Big / Smol', note: 'Örn: Small = küçük, Big = büyük.' },
+          { id: 'u2_w10', en: 'Fast / Slow', tr: 'Hızlı / Yavaş', ph: 'Fest / Slov', note: 'Örn: It is fast (Bu hızlı), It is slow (Bu yavaş).' }
+        ],
+        sentenceBuilders: [
+          {
+            prompt: '"Ben Türkiyeliyim" cümlesini kur:',
+            answer: ['I am', 'from', 'Turkey'],
+            pool: ['Turkey', 'I am', 'This is', 'from'],
+            spoken: 'I am from Turkey.',
+            wordRef: 'u2_w3'
+          },
+          {
+            prompt: '"Bu bozuk değil" cümlesini kur:',
+            answer: ['It is', 'not', 'broken'],
+            pool: ['broken', 'It is', 'not', 'good'],
+            spoken: 'It is not broken.',
+            wordRef: 'u2_w6'
+          },
+          {
+            prompt: '"Bu yeni ve hızlı" de (and = ve):',
+            answer: ['This is', 'new', 'and', 'fast'],
+            pool: ['fast', 'This is', 'old', 'new', 'and'],
+            spoken: 'This is new and fast.',
+            wordRef: 'u2_w8'
+          }
+        ],
+        scenarios: [
+          {
+            question: 'Biri sana "Where are you from?" (Nerelisin?) diye sordu. Nasıl cevap verirsin?',
+            options: [
+              { text: 'I am from Turkey.', isCorrect: true, feedback: 'Harika! Net ve doğal cevap.' },
+              { text: 'This is Turkey.', isCorrect: false, feedback: 'Bu "Bu Türkiye" demek (haritada gösterir gibi).' },
+              { text: 'My name is Turkey.', isCorrect: false, feedback: 'Adın Türkiye değil :)' }
+            ],
+            wordRef: 'u2_w3'
+          },
+          {
+            question: 'İkinci el bir cihazı kontrol ettin, sağlam değil ve bozuk. Ne dersin?',
+            options: [
+              { text: 'It is broken. It is not good.', isCorrect: true, feedback: 'Aynen öyle! "Bozuk. İyi değil."' },
+              { text: 'It is new and fast.', isCorrect: false, feedback: 'Bu "Yeni ve hızlı" demek.' },
+              { text: 'I am broken.', isCorrect: false, feedback: 'Kendine "ben bozuğum" demiş olursun, cihaz için "It is" kullan!' }
+            ],
+            wordRef: 'u2_w6'
+          },
+          {
+            question: 'Bir şeyin küçük olduğunu söylemek istiyorsun. Hangisi doğru?',
+            options: [
+              { text: 'It is small.', isCorrect: true, feedback: 'Doğru! Small = küçük, Big = büyük.' },
+              { text: 'It is big.', isCorrect: false, feedback: 'Big "büyük" demek.' },
+              { text: 'It is slow.', isCorrect: false, feedback: 'Slow "yavaş" demek.' }
+            ],
+            wordRef: 'u2_w9'
+          }
+        ],
+        dialogue: {
+          title: 'Yeni Tanışma Muhabbeti',
+          setting: 'Kafede yan masadaki Sam ile sohbet açıldı.',
+          avatar: '🧔🏻',
+          partnerName: 'Sam',
+          steps: [
+            {
+              partnerDisplay: 'Hi! My name is Sam. Where are you from?',
+              partnerRate: 0.92,
+              partnerPh: 'Hay! May neym iz Sem. Ver ar yu from?',
+              partnerTr: 'Selam! Benim adım Sam. Nerelisin?',
+              choices: [
+                { en: 'Hi Sam! I am from Turkey.', ph: 'Hay Sem! Ay em from Tör-ki.', tr: 'Selam Sam! Türkiyeliyim.', isCorrect: true },
+                { en: 'It is broken, thank you.', ph: 'İt iz bro-kın, tenk yu.', tr: 'Bu bozuk, teşekkürler.', isCorrect: false, hint: 'Nerelisin diye sordu, kendini tanıt!' }
+              ]
+            },
+            {
+              partnerDisplay: 'Cool! Is it new?',
+              partnerRate: 0.92,
+              partnerPh: 'Kuul! İz it nyu?',
+              partnerTr: 'Süper! Bu yeni mi? (masadaki cihazı gösterdi)',
+              choices: [
+                { en: 'No, it is old, but it is good.', ph: 'No, it iz old, bat it iz gud.', tr: 'Hayır, eski ama iyi.', isCorrect: true },
+                { en: 'Slowly, please.', ph: 'Slov-li pliiz.', tr: 'Yavaş lütfen.', isCorrect: false, hint: 'Yeni mi diye sordu: eski ama iyi (but = ama) diyebilirsin.' }
+              ]
+            },
+            {
+              partnerDisplay: 'Nice! Is it fast?',
+              partnerRate: 0.92,
+              partnerPh: 'Nays! İz it fest?',
+              partnerTr: 'Güzel! Hızlı mı?',
+              choices: [
+                { en: 'Yes! It is small and fast.', ph: 'Yes! İt iz smol end fest.', tr: 'Evet! Küçük ve hızlı.', isCorrect: true },
+                { en: 'Good morning!', ph: 'Gud mor-ning!', tr: 'Günaydın!', isCorrect: false, hint: 'Hızlı mı diye sordu, evet küçük ve hızlı de!' }
+              ]
+            }
+          ]
+        }
+      },
+
+      {
+        id: 'u3',
+        number: 3,
+        title: 'Dükkan, Telefon & Fiyat',
+        subtitle: 'Senin kendi sahan: ekran, şarj, pazarlık',
+        emoji: '📱',
+        estimatedMin: 12,
+        logicCard: {
+          headline: 'Kendi işinden İngilizce kapmak en hızlı yoldur!',
+          intro: 'Her gün elinden geçen eşyaların İngilizcesini zaten yarı yarıya biliyorsun. Şimdi bunları alışveriş ve müşteri kalıplarıyla birleştiriyoruz:',
+          points: [
+            {
+              title: '1. Altın soru: HOW MUCH IS THIS? (Hav maç iz dis?)',
+              text: 'Dükkanda, markette ne görürsen parmağınla gösterip "How much is this?" (Bu ne kadar?) de. Başka hiçbir şeye gerek yok.'
+            },
+            {
+              title: '2. Ödeme sorusu: CASH OR CARD? (Keş or kard?)',
+              text: 'Nakit = Cash, Kart = Card. "Card, please" (Kart lütfen) veya "Cash" demen yeterli.'
+            },
+            {
+              title: '3. Temel sayılar & "VERY" (Çok)',
+              text: '1 = One, 2 = Two, 5 = Five, 10 = Ten, 20 = Twenty, 50 = Fifty. Bir şeyi övmek için başına "very" koy: "Very good" (Çok iyi).'
+            }
+          ],
+          formulaTable: {
+            title: 'Dükkan & Fiyat Kalıpları',
+            rows: [
+              { label: 'Fiyat Sor', en: 'How much is this?', tr: 'Bu ne kadar?' },
+              { label: 'Ürün Sor', en: 'How much is this case?', tr: 'Bu kılıf ne kadar?' },
+              { label: 'Ödeme', en: 'Cash or card?', tr: 'Nakit mi kart mı?' }
+            ]
+          },
+          audioExamples: [
+            { en: 'The screen is broken.', ph: 'Dı skriin iz bro-kın.', tr: 'Ekran kırık.' },
+            { en: 'How much is this fast charger?', ph: 'Hav maç iz dis fest çar-cır?', tr: 'Bu hızlı şarj aleti ne kadar?' },
+            { en: 'Fifty? Too expensive!', ph: 'Fif-ti? Tu iks-pen-siv!', tr: 'Elli mi? Çok pahalı!' }
+          ],
+          commonMistake: {
+            wrong: 'How much?',
+            wrongMeaning: 'Yanlış değil ama çok kuru kalır.',
+            right: 'Excuse me, how much is this?',
+            rightNote: 'Başına "Excuse me", sonuna "is this" ekleyince hem kibar hem tam İngilizce olur.'
+          },
+          proTip: 'İpucu: Bir ürünün adını unutursan hiç gerilme, parmağınla gösterip "How much is this?" demen yeter!'
+        },
+        words: [
+          { id: 'u3_w1', en: 'Phone / Screen', tr: 'Telefon / Ekran', ph: 'Fon / Skriin', note: 'The screen is broken (Ekran kırık).' },
+          { id: 'u3_w2', en: 'Battery', tr: 'Batarya / Pil', ph: 'Be-tı-ri', note: 'New battery (Yeni batarya).' },
+          { id: 'u3_w3', en: 'Charger', tr: 'Şarj aleti', ph: 'Çar-cır', note: 'Fast charger (Hızlı şarj aleti).' },
+          { id: 'u3_w4', en: 'Case', tr: 'Telefon kılıfı', ph: 'Keys', note: 'Phone case (Telefon kılıfı).' },
+          { id: 'u3_w5', en: 'How much is this?', tr: 'Bu ne kadar?', ph: 'Hav maç iz dis', note: 'Alışverişte en çok kullanacağın soru.' },
+          { id: 'u3_w6', en: 'Too expensive', tr: 'Çok pahalı', ph: 'Tu iks-pen-siv', note: 'Fiyat yüksek gelince söyle.' },
+          { id: 'u3_w7', en: 'Cheap', tr: 'Ucuz', ph: 'Çiip', note: 'It is cheap (Bu ucuz).' },
+          { id: 'u3_w8', en: 'Cash or card?', tr: 'Nakit mi kart mı?', ph: 'Keş or kard', note: 'Ödeme anında her yerde duyarsın.' },
+          { id: 'u3_w9', en: 'One / Two / Five', tr: 'Bir / İki / Beş', ph: 'Van / Tu / Fayv', note: 'Küçük sayılar (1 / 2 / 5).' },
+          { id: 'u3_w10', en: 'Ten / Twenty / Fifty', tr: 'On / Yirmi / Elli', ph: 'Ten / Tven-ti / Fif-ti', note: 'Fiyatlarda en sık geçen sayılar (10 / 20 / 50).' }
+        ],
+        sentenceBuilders: [
+          {
+            prompt: '"Bu kılıf ne kadar?" diye sor:',
+            answer: ['How much', 'is', 'this', 'case?'],
+            pool: ['this', 'How much', 'case?', 'is', 'battery'],
+            spoken: 'How much is this case?',
+            wordRef: 'u3_w5'
+          },
+          {
+            prompt: '"Ekran kırık" cümlesini kur:',
+            answer: ['The screen', 'is', 'broken'],
+            pool: ['broken', 'is', 'The screen', 'cheap'],
+            spoken: 'The screen is broken.',
+            wordRef: 'u3_w1'
+          },
+          {
+            prompt: '"Bu çok pahalı" de:',
+            answer: ['This is', 'too expensive'],
+            pool: ['too expensive', 'This is', 'cash', 'charger'],
+            spoken: 'This is too expensive.',
+            wordRef: 'u3_w6'
+          }
+        ],
+        scenarios: [
+          {
+            question: 'Dükkana turist girdi ve "My battery is old and bad" dedi. Sorun ne?',
+            options: [
+              { text: 'Bataryası / pili eski ve kötü durumda.', isCorrect: true, feedback: 'Tamamdır! Battery = batarya, old = eski.' },
+              { text: 'Ekranı kırılmış.', isCorrect: false, feedback: 'Ekran "screen" demek, "battery" pil/batarya.' },
+              { text: 'Şarj aleti arıyor.', isCorrect: false, feedback: 'Şarj aleti "charger" demek.' }
+            ],
+            wordRef: 'u3_w2'
+          },
+          {
+            question: 'Müşteri hızlı şarj aleti aldı, ödemeyi nakit mi kartla mı yapacağını soracaksın:',
+            options: [
+              { text: 'Cash or card?', isCorrect: true, feedback: '10 numara! Kısa, net ve profesyonel.' },
+              { text: 'How much is this?', isCorrect: false, feedback: 'Fiyatı sen belirliyorsun, bunu müşteri sorar :)' },
+              { text: 'Too expensive!', isCorrect: false, feedback: 'Kendi malına "çok pahalı" dersen satamazsın!' }
+            ],
+            wordRef: 'u3_w8'
+          },
+          {
+            question: 'Bir kılıfa 50 euro dediler, sana çok pahalı geldi. Ne dersin?',
+            options: [
+              { text: 'Fifty? Too expensive!', isCorrect: true, feedback: 'Aynen! Fifty = 50, Too expensive = Çok pahalı.' },
+              { text: 'Ten? It is cheap!', isCorrect: false, feedback: 'Ten = 10, cheap = ucuz demek.' },
+              { text: 'Yes, card please.', isCorrect: false, feedback: 'Pahalı bulduysan hemen kart uzatma :)' }
+            ],
+            wordRef: 'u3_w6'
+          }
+        ],
+        dialogue: {
+          title: 'Dükkanda Turist Müşteri',
+          setting: 'Telefon dükkanına bir turist girdi, elinde şarjı bitik bir telefon var.',
+          avatar: '👩🏼',
+          partnerName: 'Emma',
+          steps: [
+            {
+              partnerDisplay: 'Excuse me! Fast charger, please?',
+              partnerRate: 0.92,
+              partnerPh: 'Eks-kyuz mi! Fest çar-cır, pliiz?',
+              partnerTr: 'Affedersiniz! Hızlı şarj aleti lütfen?',
+              choices: [
+                { en: 'Hello! Yes, this is a fast charger.', ph: 'He-lo! Yes, dis iz e fest çar-cır.', tr: 'Merhaba! Evet, bu hızlı şarj aleti.', isCorrect: true },
+                { en: 'No, it is broken.', ph: 'No, it iz bro-kın.', tr: 'Hayır, bu bozuk.', isCorrect: false, hint: 'Müşteri hızlı şarj aleti istiyor, elindekini göster.' }
+              ]
+            },
+            {
+              partnerDisplay: 'Great! How much is this?',
+              partnerRate: 0.92,
+              partnerPh: 'Greyt! Hav maç iz dis?',
+              partnerTr: 'Harika! Bu ne kadar?',
+              choices: [
+                { en: 'Twenty euros. It is very good.', ph: 'Tven-ti yuros. İt iz ve-ri gud.', tr: 'Yirmi euro. Çok iyidir.', isCorrect: true },
+                { en: 'My name is twenty.', ph: 'May neym iz tven-ti.', tr: 'Benim adım yirmi.', isCorrect: false, hint: 'Fiyatını söyle (Twenty = 20).' }
+              ]
+            },
+            {
+              partnerDisplay: 'Okay, good! Not expensive.',
+              partnerRate: 0.92,
+              partnerPh: 'Okey, gud! Nat iks-pen-siv.',
+              partnerTr: 'Tamam, güzel! Pahalı değil.',
+              choices: [
+                { en: 'Cash or card?', ph: 'Keş or kard?', tr: 'Nakit mi kart mı?', isCorrect: true },
+                { en: 'Too expensive!', ph: 'Tu iks-pen-siv!', tr: 'Çok pahalı!', isCorrect: false, hint: 'Ödeme şeklini sor!' }
+              ]
+            }
+          ]
+        }
+      },
+
+      {
+        id: 'u4',
+        number: 4,
+        title: 'Motor, Yol & Şehirde Yön',
+        subtitle: 'Yabancı bir şehirde yolunu bul',
+        emoji: '🏍️',
+        estimatedMin: 12,
+        logicCard: {
+          headline: 'Kaybolmak yok: Tek soruyla her yeri bulursun!',
+          intro: 'Yurtdışında haritanın şarjı bitse bile şu 2 kalıpla her yeri sorup anlarsın:',
+          points: [
+            {
+              title: '1. Yer sorma kalıbı: WHERE IS ...? (Ver iz...?)',
+              text: 'Sonuna aradığın yeri koy yeter: "Where is the gas station?" (Benzinci nerede?), "Where is the bus stop?" (Otobüs durağı nerede?).'
+            },
+            {
+              title: '2. Yön tarifinde 4 kilit kelime',
+              text: 'LEFT (Sol), RIGHT (Sağ), GO STRAIGHT (Düz git), THEN (Sonra) + TURN (Dön). Yani: "Go straight, then turn left" = Düz git, sonra sola dön!'
+            },
+            {
+              title: '3. Motor & Yol Kelimeleri',
+              text: 'Motosiklete günlük hayatta kısaca "Bike" (Bayk) veya "Motorcycle" denir. Kask = Helmet, Benzin = Gas / Fuel.'
+            }
+          ],
+          formulaTable: {
+            title: 'Yer Sorma & Yol Tarifi Şeması',
+            rows: [
+              { label: 'Yer Sor', en: 'Where is the ...?', tr: '... nerede?' },
+              { label: 'Mesafe Sor', en: 'Is it far?', tr: 'Uzak mı?' },
+              { label: 'Tarif Anla', en: 'Go straight, then left.', tr: 'Düz git, sonra sola.' }
+            ]
+          },
+          audioExamples: [
+            { en: 'Where is the gas station?', ph: 'Ver iz dı ges stey-şın?', tr: 'Benzin istasyonu nerede?' },
+            { en: 'Go straight, then turn right.', ph: 'Go streyt, den törn rayt.', tr: 'Düz git, sonra sağa dön.' },
+            { en: 'Stop here, please!', ph: 'Stap hi-ır pliiz!', tr: 'Burada dur lütfen!' }
+          ],
+          commonMistake: {
+            wrong: 'Where gas station?',
+            wrongMeaning: 'Anlaşılır ama ortadaki "is the" eksik kalır.',
+            right: 'Where is the gas station?',
+            rightNote: '"Where is the..." kalıbını tek bir kelime gibi ezberle, sonuna istediğin yeri yapıştır!'
+          },
+          proTip: 'İpucu: Yolda yürürken veya motor sürerken içinden "left, right, straight" diye tekrar edersen 2 günde refleks olur.'
+        },
+        words: [
+          { id: 'u4_w1', en: 'Motorcycle / Bike', tr: 'Motosiklet / Motor', ph: 'Mo-tır-say-kıl / Bayk', note: 'My bike is fast (Motorum hızlı).' },
+          { id: 'u4_w2', en: 'Helmet', tr: 'Kask', ph: 'Hel-mıt', note: 'Where is my helmet? (Kaskım nerede?).' },
+          { id: 'u4_w3', en: 'Gas / Fuel', tr: 'Benzin / Yakıt', ph: 'Ges / Fyul', note: 'Amerika\'da gas, Avrupa\'da fuel/petrol denir.' },
+          { id: 'u4_w4', en: 'Gas station', tr: 'Benzin istasyonu', ph: 'Ges stey-şın', note: 'Where is the gas station?' },
+          { id: 'u4_w5', en: 'Where is ...?', tr: '... nerede?', ph: 'Ver iz', note: 'Bir yer sorarken hep bununla başla.' },
+          { id: 'u4_w6', en: 'Left / Right', tr: 'Sol / Sağ', ph: 'Left / Rayt', note: 'Turn left (Sola dön), Turn right (Sağa dön).' },
+          { id: 'u4_w7', en: 'Go straight', tr: 'Düz git', ph: 'Go streyt', note: 'Yol tarifinde en sık duyacağın ifade.' },
+          { id: 'u4_w8', en: 'Near / Far', tr: 'Yakın / Uzak', ph: 'Ni-ır / Far', note: 'Is it far? (Uzak mı?) — No, it is near (Hayır, yakın).' },
+          { id: 'u4_w9', en: 'Bus stop', tr: 'Otobüs durağı', ph: 'Bas stap', note: 'İşe gidip gelirken veya yurtdışında temel ulaşım.' },
+          { id: 'u4_w10', en: 'Stop here, please', tr: 'Burada dur lütfen', ph: 'Stap hi-ır pliiz', note: 'Taksiden inmek istediğinde.' }
+        ],
+        sentenceBuilders: [
+          {
+            prompt: '"Benzin istasyonu nerede?" diye sor:',
+            answer: ['Where is', 'the', 'gas station?'],
+            pool: ['gas station?', 'Where is', 'helmet', 'the'],
+            spoken: 'Where is the gas station?',
+            wordRef: 'u4_w4'
+          },
+          {
+            prompt: '"Düz git, sonra sola" de (then = sonra):',
+            answer: ['Go straight,', 'then', 'left'],
+            pool: ['left', 'Go straight,', 'then', 'far'],
+            spoken: 'Go straight, then left.',
+            wordRef: 'u4_w7'
+          },
+          {
+            prompt: '"Kaskım nerede?" diye sor:',
+            answer: ['Where is', 'my', 'helmet?'],
+            pool: ['helmet?', 'my', 'Where is', 'bike'],
+            spoken: 'Where is my helmet?',
+            wordRef: 'u4_w2'
+          }
+        ],
+        scenarios: [
+          {
+            question: 'Biri sana yolu tarif ederken "Go straight, then turn right. It is near." dedi. Ne yapacaksın?',
+            options: [
+              { text: 'Düz gidip sağa döneceğim, yakınmış.', isCorrect: true, feedback: 'Süper! Straight = düz, right = sağ, near = yakın.' },
+              { text: 'Sola döneceğim, çok uzakmış.', isCorrect: false, feedback: 'Right sağ demek, near ise yakın demek.' },
+              { text: 'Burada duracağım.', isCorrect: false, feedback: 'Dur demedi, düz gidip sağa dön dedi.' }
+            ],
+            wordRef: 'u4_w7'
+          },
+          {
+            question: 'Taksidesin ve tam ineceğin sokağın önüne geldin. Şoföre ne dersin?',
+            options: [
+              { text: 'Stop here, please.', isCorrect: true, feedback: 'Tam isabet! "Burada dur lütfen."' },
+              { text: 'Go straight, please.', isCorrect: false, feedback: 'Düz git dersen ineceğin yeri geçer :)' },
+              { text: 'Where is my bike?', isCorrect: false, feedback: 'Bu "Motorum nerede?" demek.' }
+            ],
+            wordRef: 'u4_w10'
+          },
+          {
+            question: 'Yabancı bir şehirde otobüs durağını arıyorsun. Kime ne sorarsın?',
+            options: [
+              { text: 'Excuse me, where is the bus stop?', isCorrect: true, feedback: 'Harika cümle! Hem kibar hem nokta atışı.' },
+              { text: 'How much is the bus stop?', isCorrect: false, feedback: 'Otobüs durağını satın almıyorsun :)' },
+              { text: 'This is a bus stop.', isCorrect: false, feedback: 'Bu soru değil, "Bu bir otobüs durağı" demek.' }
+            ],
+            wordRef: 'u4_w9'
+          }
+        ],
+        dialogue: {
+          title: 'Motorla Benzinci Arıyoruz',
+          setting: 'Yurtdışında kiraladığın motorla gezerken yakıt ışığı yandı. Yoldaki birine soruyorsun.',
+          avatar: '🧑🏽',
+          partnerName: 'Marco',
+          steps: [
+            {
+              partnerDisplay: 'Hey! Nice bike! Hello!',
+              partnerRate: 0.92,
+              partnerPh: 'Hey! Nays bayk! He-lo!',
+              partnerTr: 'Selam! Güzel motor! Merhaba!',
+              choices: [
+                { en: 'Thank you! Where is the gas station?', ph: 'Tenk yu! Ver iz dı ges stey-şın?', tr: 'Teşekkürler! Benzin istasyonu nerede?', isCorrect: true },
+                { en: 'Yes, it is too expensive.', ph: 'Yes, it iz tu iks-pen-siv.', tr: 'Evet, çok pahalı.', isCorrect: false, hint: 'Benzin istasyonunun nerede olduğunu sor.' }
+              ]
+            },
+            {
+              partnerDisplay: 'Go straight, then turn left. It is very near.',
+              partnerRate: 0.9,
+              partnerPh: 'Go streyt, den törn left. İt iz ve-ri ni-ır.',
+              partnerTr: 'Düz git, sonra sola dön. Çok yakın.',
+              choices: [
+                { en: 'Go straight, then left. Not far?', ph: 'Go streyt, den left. Nat far?', tr: 'Düz git, sonra sol. Uzak değil mi?', isCorrect: true },
+                { en: 'Stop here, please.', ph: 'Stap hi-ır pliiz.', tr: 'Burada dur lütfen.', isCorrect: false, hint: 'Tarifi teyit et (düz, sonra sol).' }
+              ]
+            },
+            {
+              partnerDisplay: 'Yes, two minutes on your bike!',
+              partnerRate: 0.92,
+              partnerPh: 'Yes, tu mi-nıts on yor bayk!',
+              partnerTr: 'Evet, motorla iki dakika!',
+              choices: [
+                { en: 'Thank you! See you!', ph: 'Tenk yu! Si yu!', tr: 'Teşekkürler! Görüşürüz!', isCorrect: true },
+                { en: 'My helmet is broken.', ph: 'May hel-mıt iz bro-kın.', tr: 'Kaskım kırık.', isCorrect: false, hint: 'Teşekkür edip vedalaş.' }
+              ]
+            }
+          ]
+        }
+      },
+
+      {
+        id: 'u5',
+        number: 5,
+        title: 'Günlük Hayat, Mola & İstekler',
+        subtitle: 'İstiyorum, lazım, sende var mı?',
+        emoji: '☕',
+        estimatedMin: 12,
+        logicCard: {
+          headline: 'Günlük konuşmanın 3 süper motoru',
+          intro: 'Bu 3 kalıbı öğrendiğin an, İngilizce konuşmanın günlük büyük kısmını çözmüş olursun:',
+          points: [
+            {
+              title: '1. I WANT ... (Ay vant) = ... istiyorum',
+              text: '"I want coffee" (Kahve istiyorum), "I want a break" (Bir mola istiyorum).'
+            },
+            {
+              title: '2. I NEED ... (Ay niid) = ... lazım / ihtiyacım var',
+              text: '"I need water" (Su lazım), "I need a charger" (Şarj aleti lazım).'
+            },
+            {
+              title: '3. DO YOU HAVE ...? (Du yu hev) = Sende ... var mı?',
+              text: 'Tek şeylerin başına "a" (bir) koy: "Do you have a lighter?" (Bir çakmağın var mı?). Sıvılarda (water/coffee) koymasan da olur!'
+            }
+          ],
+          formulaTable: {
+            title: '3 Süper Motor Kalıbı',
+            rows: [
+              { label: 'İstek', en: 'I want ...', tr: '... istiyorum' },
+              { label: 'İhtiyaç', en: 'I need ...', tr: '... lazım' },
+              { label: 'Soru', en: 'Do you have ...?', tr: 'Sende ... var mı?' }
+            ]
+          },
+          audioExamples: [
+            { en: 'I want coffee and water, please.', ph: 'Ay vant ko-fi end vo-tır, pliiz.', tr: 'Kahve ve su istiyorum, lütfen.' },
+            { en: 'Excuse me, do you have a lighter?', ph: 'Eks-kyuz mi, du yu hev e lay-tır?', tr: 'Affedersiniz, çakmağınız var mı?' },
+            { en: 'I am tired, I need a break.', ph: 'Ay em ta-yırd, ay niid e breyk.', tr: 'Yorgunum, molaya ihtiyacım var.' }
+          ],
+          commonMistake: {
+            wrong: 'You have lighter?',
+            wrongMeaning: 'Soru gibi anlaşılır ama başında "Do" eksiktir.',
+            right: 'Do you have a lighter?',
+            rightNote: 'Birine "Sende ... var mı?" diye sorarken cümleye hep "Do you have..." diye başla!'
+          },
+          proTip: 'İpucu: "I have" = Bende var, "Do you have?" = Sende var mı? Başa sadece "Do" gelince soru olur.'
+        },
+        words: [
+          { id: 'u5_w1', en: 'I want ...', tr: '... istiyorum', ph: 'Ay vant', note: 'Örn: I want a coffee, please.' },
+          { id: 'u5_w2', en: 'I need ...', tr: '... lazım / ihtiyacım var', ph: 'Ay niid', note: 'Örn: I need water (Su lazım).' },
+          { id: 'u5_w3', en: 'I have ...', tr: 'Bende ... var', ph: 'Ay hev', note: 'Örn: I have a bike (Motorum var).' },
+          { id: 'u5_w4', en: 'Do you have ...?', tr: 'Sende ... var mı?', ph: 'Du yu hev', note: 'Birinden bir şey isterken altın soru.' },
+          { id: 'u5_w5', en: 'Coffee', tr: 'Kahve', ph: 'Ko-fi', note: 'Black coffee (Sade kahve).' },
+          { id: 'u5_w6', en: 'Water', tr: 'Su', ph: 'Vo-tır', note: 'Water, please (Su lütfen).' },
+          { id: 'u5_w7', en: 'Lighter', tr: 'Çakmak', ph: 'Lay-tır', note: 'Do you have a lighter? (Çakmağın var mı?).' },
+          { id: 'u5_w8', en: 'Break', tr: 'Mola', ph: 'Breyk', note: 'I need a break (Molaya ihtiyacım var).' },
+          { id: 'u5_w9', en: 'Work / Home', tr: 'İş / Ev', ph: 'Vörk / Hom', note: 'I am at work (İşteyim), I am at home (Evdeyim).' },
+          { id: 'u5_w10', en: 'I am tired', tr: 'Yorgunum', ph: 'Ay em ta-yırd', note: 'Uzun iş gününün ardından en gerçekçi cümle.' }
+        ],
+        sentenceBuilders: [
+          {
+            prompt: '"Çakmağın var mı?" diye sor:',
+            answer: ['Do you have', 'a', 'lighter?'],
+            pool: ['lighter?', 'Do you have', 'I want', 'a'],
+            spoken: 'Do you have a lighter?',
+            wordRef: 'u5_w7'
+          },
+          {
+            prompt: '"Yorgunum, bir molaya ihtiyacım var" de:',
+            answer: ['I am tired,', 'I need', 'a', 'break'],
+            pool: ['break', 'I need', 'I am tired,', 'a', 'coffee'],
+            spoken: 'I am tired, I need a break.',
+            wordRef: 'u5_w8'
+          },
+          {
+            prompt: '"Kahve ve su istiyorum" de:',
+            answer: ['I want', 'coffee', 'and', 'water'],
+            pool: ['water', 'I want', 'and', 'coffee', 'home'],
+            spoken: 'I want coffee and water.',
+            wordRef: 'u5_w1'
+          }
+        ],
+        scenarios: [
+          {
+            question: 'Kafede dışarıda oturuyorsun, çakmağını evde unutmuşsun. Yan masadakine ne sorarsın?',
+            options: [
+              { text: 'Excuse me, do you have a lighter?', isCorrect: true, feedback: 'Mükemmel! Doğal, kibar, tam günlük İngilizce.' },
+              { text: 'Where is the gas station?', isCorrect: false, feedback: 'Benzinciyi değil çakmağı arıyorsun :)' },
+              { text: 'I am a lighter.', isCorrect: false, feedback: '"Ben bir çakmağım" dedin :D' }
+            ],
+            wordRef: 'u5_w7'
+          },
+          {
+            question: 'İşten yeni çıktın, çok yorgunsun ve kahve lazım. Hangisini söylersin?',
+            options: [
+              { text: 'I am tired. I need a coffee.', isCorrect: true, feedback: 'Aynen öyle! "Yorgunum, bana bir kahve lazım."' },
+              { text: 'I am at work.', isCorrect: false, feedback: 'Bu "İşteyim" demek.' },
+              { text: 'It is cheap.', isCorrect: false, feedback: 'Bu "Ucuz" demek.' }
+            ],
+            wordRef: 'u5_w10'
+          },
+          {
+            question: 'Telefonun şarjı %2 kaldı, acil şarj aleti lazım. Ne dersin?',
+            options: [
+              { text: 'I need a charger, please.', isCorrect: true, feedback: 'Süper! Ünite 3\'ten "charger" kelimesini de birleştirdin!' },
+              { text: 'I have a charger.', isCorrect: false, feedback: '"I have" bende var demek, ihtiyacın varsa "I need" kullan.' },
+              { text: 'This is water.', isCorrect: false, feedback: 'Su değil şarj aleti lazım!' }
+            ],
+            wordRef: 'u5_w2'
+          }
+        ],
+        dialogue: {
+          title: 'İş Çıkışı Kahve Molası',
+          setting: 'Yoğun bir günün ardından kafeye oturdun. Önce sipariş veriyorsun.',
+          avatar: '👩🏻',
+          partnerName: 'Barista',
+          steps: [
+            {
+              partnerDisplay: 'Hello! Coffee or water?',
+              partnerRate: 0.92,
+              partnerPh: 'He-lo! Ko-fi or vo-tır?',
+              partnerTr: 'Merhaba! Kahve mi su mu?',
+              choices: [
+                { en: 'Hi! I want coffee and water, please.', ph: 'Hay! Ay vant ko-fi end vo-tır, pliiz.', tr: 'Selam! Kahve ve su istiyorum, lütfen.', isCorrect: true },
+                { en: 'I am from Turkey.', ph: 'Ay em from Tör-ki.', tr: 'Türkiyeliyim.', isCorrect: false, hint: 'Ne içmek istediğini soruyor, kahve ve su iste!' }
+              ]
+            },
+            {
+              partnerDisplay: 'Sure! Five euros, please.',
+              partnerRate: 0.92,
+              partnerPh: 'Şuur! Fayv yuros, pliiz.',
+              partnerTr: 'Tabii! Beş euro lütfen.',
+              choices: [
+                { en: 'Card, please. Thank you!', ph: 'Kard, pliiz. Tenk yu!', tr: 'Kart lütfen. Teşekkürler!', isCorrect: true },
+                { en: 'Go straight, please.', ph: 'Go streyt, pliiz.', tr: 'Düz git lütfen.', isCorrect: false, hint: 'Beş euro dedi, ödeme şeklini söyleyip teşekkür et.' }
+              ]
+            },
+            {
+              partnerDisplay: 'Long day at work?',
+              partnerRate: 0.92,
+              partnerPh: 'Long dey et vörk?',
+              partnerTr: 'İşte uzun bir gün müydü?',
+              choices: [
+                { en: 'Yes, I am tired. I need a break!', ph: 'Yes, ay em ta-yırd. Ay niid e breyk!', tr: 'Evet, yorgunum. Molaya ihtiyacım var!', isCorrect: true },
+                { en: 'My bike is broken.', ph: 'May bayk iz bro-kın.', tr: 'Motorum bozuk.', isCorrect: false, hint: 'Yorgun olduğunu ve molaya ihtiyacın olduğunu söyle.' }
+              ]
+            }
+          ]
+        }
+      },
+
+      {
+        id: 'u6',
+        number: 6,
+        title: 'Yurtdışı & Havalimanı Temelleri',
+        subtitle: 'Pasaporttan otele özgüvenli geçiş',
+        emoji: '✈️',
+        estimatedMin: 15,
+        logicCard: {
+          headline: 'Havalimanında gözün korkmasın: Hep aynı 2 soru!',
+          intro: 'Yurtdışına ilk çıkışında pasaport sırası heyecanlı olur ama memurlar her gün binlerce kişiye aynı kalıpları sorar:',
+          points: [
+            {
+              title: '1. Pasaportu uzatırken: HERE IS MY PASSPORT',
+              text: '"Here is ..." (Hi-ır iz) = "Buyurun işte ...". Pasaportunu veya biletini uzatırken bunu söylemen yeter.'
+            },
+            {
+              title: '2. Neden geldin sorusu: FOR WORK / ON HOLIDAY',
+              text: 'Memur "Work or holiday?" derse tek cevap: "I am here for work" (İş için) veya "I am here on holiday" (Tatil için).'
+            },
+            {
+              title: '3. Acil yardım kalıbı: CAN YOU HELP ME?',
+              text: 'Valiz kaybolsa, adres bulamasan, Wi-Fi bağlanmasa... "Excuse me, can you help me?" her kapıyı açar.'
+            }
+          ],
+          formulaTable: {
+            title: 'Havalimanı & Acil Durum Kalıpları',
+            rows: [
+              { label: 'Belge Uzat', en: 'Here is my ...', tr: 'Buyurun işte ...' },
+              { label: 'Geliş Amacı', en: 'I am here for work.', tr: 'İş için buradayım.' },
+              { label: 'Yardım İste', en: 'Can you help me?', tr: 'Bana yardım edebilir misin?' }
+            ]
+          },
+          audioExamples: [
+            { en: 'Here is my passport and ticket.', ph: 'Hi-ır iz may pes-port end ti-kıt.', tr: 'Buyurun pasaportum ve biletim.' },
+            { en: 'I am here on holiday.', ph: 'Ay em hi-ır on ho-li-dey.', tr: 'Tatil için buradayım.' },
+            { en: 'Excuse me, can you help me? I lost my bag.', ph: 'Eks-kyuz mi, ken yu help mi? Ay lost may beg.', tr: 'Affedersiniz, yardım edebilir misiniz? Çantamı kaybettim.' }
+          ],
+          commonMistake: {
+            wrong: 'I am here for holiday.',
+            wrongMeaning: 'Küçük bir edat karışıklığı (işte "for", tatilde "on" kullanılır).',
+            right: 'I am here ON holiday / FOR work.',
+            rightNote: 'İş için = "for work", Tatil için = "on holiday". İkisini bu şekilde kalıp olarak tut.'
+          },
+          proTip: 'İpucu: Otel adresini telefonun notlarına kaydet; sorarlarsa ekranı gösterip "This is my hotel address" de.'
+        },
+        words: [
+          { id: 'u6_w1', en: 'Passport', tr: 'Pasaport', ph: 'Pes-port', note: 'Here is my passport (Buyurun pasaportum).' },
+          { id: 'u6_w2', en: 'Ticket', tr: 'Bilet', ph: 'Ti-kıt', note: 'My ticket is on my phone (Biletim telefonumda).' },
+          { id: 'u6_w3', en: 'Airport', tr: 'Havalimanı', ph: 'E-ır-port', note: 'To the airport, please (Havalimanına lütfen).' },
+          { id: 'u6_w4', en: 'Hotel', tr: 'Otel', ph: 'Ho-tel', note: 'Where is my hotel? (Otelim nerede?).' },
+          { id: 'u6_w5', en: 'Address', tr: 'Adres', ph: 'Ed-res', note: 'This is my address (Adresim bu).' },
+          { id: 'u6_w6', en: 'I am here for work', tr: 'İş için buradayım', ph: 'Ay em hi-ır for vörk', note: 'Pasaport kontrolünde iş amaçlı geliş cevabı.' },
+          { id: 'u6_w7', en: 'I am here on holiday', tr: 'Tatil için buradayım', ph: 'Ay em hi-ır on ho-li-dey', note: 'Turistik / gezi amaçlı geliş cevabı.' },
+          { id: 'u6_w8', en: 'Can you help me?', tr: 'Bana yardım edebilir misin?', ph: 'Ken yu help mi', note: 'Sıkıştığın her an kullanacağın kurtarıcı soru.' },
+          { id: 'u6_w9', en: 'I lost my bag', tr: 'Çantamı kaybettim', ph: 'Ay lost may beg', note: 'Acil durum: "I lost my phone" (Telefonumu kaybettim).' },
+          { id: 'u6_w10', en: 'Wi-Fi password', tr: 'Wi-Fi şifresi', ph: 'Vay-fay pes-vörd', note: 'Wi-Fi password, please? (Wi-Fi şifresi lütfen?).' }
+        ],
+        sentenceBuilders: [
+          {
+            prompt: '"Affedersiniz, bana yardım edebilir misiniz?" de:',
+            answer: ['Excuse me,', 'can you', 'help me?'],
+            pool: ['help me?', 'Excuse me,', 'can you', 'passport'],
+            spoken: 'Excuse me, can you help me?',
+            wordRef: 'u6_w8'
+          },
+          {
+            prompt: '"Tatil için buradayım" cümlesini kur:',
+            answer: ['I am', 'here', 'on holiday'],
+            pool: ['on holiday', 'I am', 'here', 'ticket'],
+            spoken: 'I am here on holiday.',
+            wordRef: 'u6_w7'
+          },
+          {
+            prompt: '"Bu benim otel adresim" de:',
+            answer: ['This is', 'my', 'hotel', 'address'],
+            pool: ['address', 'my', 'This is', 'hotel', 'airport'],
+            spoken: 'This is my hotel address.',
+            wordRef: 'u6_w5'
+          }
+        ],
+        scenarios: [
+          {
+            question: 'Pasaport memuru "Passport, please. Work or holiday?" dedi. Tatil için geldin, ne dersin?',
+            options: [
+              { text: 'Here is my passport. I am here on holiday.', isCorrect: true, feedback: 'Kusursuz! Sakin, özgüvenli ve tam cevap.' },
+              { text: 'I lost my bag.', isCorrect: false, feedback: 'Çantanı kaybetmediysen memuru telaşlandırma :)' },
+              { text: 'Cash or card?', isCorrect: false, feedback: 'Pasaport kontrolünde ödeme yapılmıyor :D' }
+            ],
+            wordRef: 'u6_w7'
+          },
+          {
+            question: 'Otele girdin, internete bağlanman lazım. Resepsiyona ne sorarsın?',
+            options: [
+              { text: 'Excuse me, Wi-Fi password, please?', isCorrect: true, feedback: 'Aynen öyle! Kısa, kibar ve anlaşılır.' },
+              { text: 'Where is the airport?', isCorrect: false, feedback: 'Havalimanından yeni geldin zaten!' },
+              { text: 'It is too expensive.', isCorrect: false, feedback: 'Bu "Çok pahalı" demek.' }
+            ],
+            wordRef: 'u6_w10'
+          },
+          {
+            question: 'Havalimanında valizin banttan çıkmadı, görevliden yardım isteyeceksin:',
+            options: [
+              { text: 'Excuse me, can you help me? I lost my bag.', isCorrect: true, feedback: 'Harika! Hem yardım istedin hem sorunu tek cümlede anlattın.' },
+              { text: 'Good morning, I want coffee.', isCorrect: false, feedback: 'Önce çantayı bulalım, kahve sonra :)' },
+              { text: 'Go straight, please.', isCorrect: false, feedback: 'Bu "Düz git lütfen" demek.' }
+            ],
+            wordRef: 'u6_w9'
+          }
+        ],
+        dialogue: {
+          title: 'Pasaport Kontrolü & Otel Girişi',
+          setting: 'Yurtdışına ayak bastın! Pasaport memurunun önündesin.',
+          avatar: '👮🏻',
+          partnerName: 'Memur',
+          steps: [
+            {
+              partnerDisplay: 'Hello. Passport and ticket, please.',
+              partnerRate: 0.92,
+              partnerPh: 'He-lo. Pes-port end ti-kıt, pliiz.',
+              partnerTr: 'Merhaba. Pasaport ve bilet lütfen.',
+              choices: [
+                { en: 'Hello. Here is my passport and ticket.', ph: 'He-lo. Hi-ır iz may pes-port end ti-kıt.', tr: 'Merhaba. Buyurun pasaportum ve biletim.', isCorrect: true },
+                { en: 'I am tired.', ph: 'Ay em ta-yırd.', tr: 'Yorgunum.', isCorrect: false, hint: 'Pasaportunu ve biletini uzatarak ver.' }
+              ]
+            },
+            {
+              partnerDisplay: 'Thank you. Work or holiday?',
+              partnerRate: 0.92,
+              partnerPh: 'Tenk yu. Vörk or ho-li-dey?',
+              partnerTr: 'Teşekkürler. İş mi tatil mi?',
+              choices: [
+                { en: 'I am here for work.', ph: 'Ay em hi-ır for vörk.', tr: 'İş için buradayım.', isCorrect: true },
+                { en: 'It is broken.', ph: 'İt iz bro-kın.', tr: 'Bu bozuk.', isCorrect: false, hint: 'İş veya tatil için geldiğini söyle.' }
+              ]
+            },
+            {
+              partnerDisplay: 'Do you have your hotel address?',
+              partnerRate: 0.92,
+              partnerPh: 'Du yu hev yor ho-tel ed-res?',
+              partnerTr: 'Otel adresiniz var mı?',
+              choices: [
+                { en: 'Yes, this is my hotel address.', ph: 'Yes, dis iz may ho-tel ed-res.', tr: 'Evet, otel adresim bu.', isCorrect: true },
+                { en: 'Do you have a lighter?', ph: 'Du yu hev e lay-tır?', tr: 'Çakmağın var mı?', isCorrect: false, hint: 'Pasaport memurundan çakmak istemeyelim :D Adresini göster.' }
+              ]
+            }
+          ]
+        }
+      }
+    ];
+
+    /* =========================================================================
+       MODÜL 2: 30 GÜNLÜK ÇALIŞMA PROGRAMI (STUDY_PLAN)
+       ========================================================================= */
+    const STUDY_PLAN = [
+      { day: 1, week: 1, title: 'İlk Temas: Mantık & 10 Kelime', duration: '10 dk', type: 'new', unitId: 'u1', stage: 'logic', tasks: ['Ünite 0 ısınma + Ünite 1 mantık kartını oku', '10 kelimeyi kart kart 🔊 sesli dinle ve tekrarla'] },
+      { day: 2, week: 1, title: 'Ünite 1: Eşleştirme, Kulak Testi & Cümle', duration: '10 dk', type: 'practice', unitId: 'u1', stage: 'practice', tasks: ['Dünkü 10 kelimeye hızlıca göz at', 'Ünite 1 oyunlarını ve kulak testini tamamla'] },
+      { day: 3, week: 1, title: 'İlk Sohbet: Komşunla Tanış', duration: '10 dk', type: 'dialogue', unitId: 'u1', stage: 'dialogue', tasks: ['Ünite 1 sonundaki gerçek hayat diyaloğunu oyna', 'Zorlandığın kelimelere ☆ ekle'] },
+      { day: 4, week: 1, title: 'Cümle Mantığı: "Ben / Bu / Şu"', duration: '12 dk', type: 'new', unitId: 'u2', stage: 'logic', tasks: ['Ünite 2 mantık kartını kavra (I am / This is / Not)', '10 yeni kelimeyi kart kart dinleyerek geç'] },
+      { day: 5, week: 1, title: 'Ünite 2: Oyunlar & Kulak Testi', duration: '12 dk', type: 'practice', unitId: 'u2', stage: 'practice', tasks: ['Ünite 2 eşleştirme, kulak testi ve cümle kurmayı çöz', 'Sesli okuyarak 3 cümle kur'] },
+      { day: 6, week: 1, title: 'Ünite 2 Diyalog: Kafede Tanışma', duration: '10 dk', type: 'dialogue', unitId: 'u2', stage: 'dialogue', tasks: ['Sam ile tanışma diyaloğunu çevirisiz dene', 'Tekrar kutusundaki kelimeleri temizle'] },
+      { day: 7, week: 1, title: '1. Hafta Tekrar & Dinlenme', duration: '10 dk', type: 'review', unitId: 'u1', stage: 'review_tab', tasks: ['Cep Sözlükten Ünite 1 ve 2\'yi sesli tara', 'Tekrar kutusunda 1 hızlı test yap'] },
+
+      { day: 8, week: 2, title: 'Senin Sahan: Telefon & Fiyat', duration: '12 dk', type: 'new', unitId: 'u3', stage: 'logic', tasks: ['Ünite 3 mantık kartını oku (How much is this?)', 'Telefoncu, fiyat ve sayıları kart kart dinle'] },
+      { day: 9, week: 2, title: 'Ünite 3: Pazarlık & Kulak Testi', duration: '12 dk', type: 'practice', unitId: 'u3', stage: 'practice', tasks: ['Ünite 3 oyunlarını ve senaryoları tamamla', 'Dükkanda 3 eşyaya bakıp içinden İngilizcesini söyle'] },
+      { day: 10, week: 2, title: 'Ünite 3 Diyalog: Turist Müşteri', duration: '10 dk', type: 'dialogue', unitId: 'u3', stage: 'dialogue', tasks: ['Dükkandaki turist müşteri diyaloğunu oyna', 'Sayıları (1, 2, 5, 10, 20, 50) sesli tekrar et'] },
+      { day: 11, week: 2, title: 'Yola Çıkıyoruz: Motor & Yönler', duration: '12 dk', type: 'new', unitId: 'u4', stage: 'logic', tasks: ['Ünite 4 mantık kartını oku (Where is...?)', 'Motor, kask, benzin ve yön kelimelerini öğren'] },
+      { day: 12, week: 2, title: 'Ünite 4: Yol Tarifi Pratiği', duration: '12 dk', type: 'practice', unitId: 'u4', stage: 'practice', tasks: ['Ünite 4 oyunlarını ve kulak testini çöz', 'Yolda giderken sağ/sol/düzü içinden İngilizce söyle'] },
+      { day: 13, week: 2, title: 'Ünite 4 Diyalog: Benzinci Nerede?', duration: '10 dk', type: 'dialogue', unitId: 'u4', stage: 'dialogue', tasks: ['Marco ile benzinci diyaloğunu tamamla', 'Zorlandığın ifadeleri tekrar et'] },
+      { day: 14, week: 2, title: '2. Hafta Büyük Tekrar', duration: '12 dk', type: 'review', unitId: 'u3', stage: 'review_tab', tasks: ['Ünite 1–4 arası kelimelere hızlı göz at', 'Okunuş ipucunu (Aa) kapatıp 10 kelimeyi kendin oku'] },
+
+      { day: 15, week: 3, title: '3 Süper Motor: Want / Need / Have', duration: '12 dk', type: 'new', unitId: 'u5', stage: 'logic', tasks: ['Ünite 5 mantık kartını oku', 'Kahve, çakmak, mola kelimelerini kart kart dinle'] },
+      { day: 16, week: 3, title: 'Ünite 5: İstek & İhtiyaç Oyunları', duration: '12 dk', type: 'practice', unitId: 'u5', stage: 'practice', tasks: ['Ünite 5 oyunlarını ve kulak testini çöz', '"I want..." ve "I need..." ile kendi 3 cümleni söyle'] },
+      { day: 17, week: 3, title: 'Ünite 5 Diyalog: İş Çıkışı Mola', duration: '10 dk', type: 'dialogue', unitId: 'u5', stage: 'dialogue', tasks: ['Kafe siparişi diyaloğunu çeviriye bakmadan oyna', 'Baristanın cümlelerini yavaş hızda (🐢) dinle'] },
+      { day: 18, week: 3, title: 'Yurtdışı Başlıyor: Havalimanı', duration: '15 dk', type: 'new', unitId: 'u6', stage: 'logic', tasks: ['Ünite 6 mantık kartını oku', 'Pasaport, bilet, otel, adres kelimelerini öğren'] },
+      { day: 19, week: 3, title: 'Ünite 6: Havalimanı Oyunları', duration: '15 dk', type: 'practice', unitId: 'u6', stage: 'practice', tasks: ['Ünite 6 oyunlarının tamamını bitir', 'Acil yardım kalıplarını yüksek sesle tekrarla'] },
+      { day: 20, week: 3, title: 'Ünite 6 Diyalog: Pasaport Kontrolü', duration: '12 dk', type: 'dialogue', unitId: 'u6', stage: 'dialogue', tasks: ['Pasaport memuru diyaloğunu hatasız geç', 'Tüm 6 üniteyi tamamladın — kendini kutla!'] },
+      { day: 21, week: 3, title: '3. Hafta Tekrar: Kulak Alıştırması', duration: '12 dk', type: 'review', unitId: 'u5', stage: 'review_tab', tasks: ['Tekrar kutusundaki tüm kelimeleri test et', 'Cep Sözlükte Ünite 5 ve 6\'yı dinle'] },
+
+      { day: 22, week: 4, title: 'İpucu Kapalı: Ünite 1 & 2 Testi', duration: '12 dk', type: 'checkpoint', unitId: 'u1', stage: 'practice', tasks: ['Üstten Aa (okunuş ipucunu) kapat', 'Ünite 1 ve 2 kulak testlerini tekrar çöz'] },
+      { day: 23, week: 4, title: 'İpucu Kapalı: Dükkan & Pazarlık', duration: '12 dk', type: 'checkpoint', unitId: 'u3', stage: 'dialogue', tasks: ['Ünite 3 diyaloğunu Türkçe çeviri açmadan oyna', 'Fiyat ve telefon kelimelerini hızlı tekrarla'] },
+      { day: 24, week: 4, title: 'İpucu Kapalı: Motor & Yol Tarifi', duration: '12 dk', type: 'checkpoint', unitId: 'u4', stage: 'dialogue', tasks: ['Ünite 4 oyun ve diyaloğunu tekrar et', 'Yön kelimelerini (left/right/straight) refleks yap'] },
+      { day: 25, week: 4, title: 'İpucu Kapalı: Kafe & Günlük Hayat', duration: '12 dk', type: 'checkpoint', unitId: 'u5', stage: 'dialogue', tasks: ['Ünite 5 diyaloğunu sesli tekrar ederek oyna', '"Do you have...?" ile 5 farklı soru üret'] },
+      { day: 26, week: 4, title: 'İpucu Kapalı: Havalimanı Provası', duration: '15 dk', type: 'checkpoint', unitId: 'u6', stage: 'dialogue', tasks: ['Pasaport kontrolü diyaloğunu hatasız geç', 'Otel ve Wi-Fi cümlelerini ezberden söyle'] },
+      { day: 27, week: 4, title: 'Zorlandıklarım Temizliği', duration: '12 dk', type: 'review', unitId: 'u1', stage: 'review_tab', tasks: ['Tekrar sekmesindeki tüm kelimeleri sıfırla', 'Cep Sözlükten rastgele 15 kelime dinle'] },
+      { day: 28, week: 4, title: 'Sesli Gölgeleme Günü (Shadowing)', duration: '15 dk', type: 'review', unitId: 'u2', stage: 'dict_tab', tasks: ['Cep Sözlükte 30 kelimeyi 🔊 basıp ardından hemen tekrarla', 'Özellikle uzun cümlelere odaklan'] },
+      { day: 29, week: 4, title: 'Büyük Karma Tekrar', duration: '15 dk', type: 'checkpoint', unitId: 'u6', stage: 'practice', tasks: ['En sevdiğin 2 ünitenin diyaloglarını tekrar oyna', 'Kendi hayatından 5 İngilizce cümle kur'] },
+      { day: 30, week: 4, title: '30. Gün Final: Sıfırdan İlk Seviyeye!', duration: '15 dk', type: 'checkpoint', unitId: 'u6', stage: 'dialogue', tasks: ['60 temel kelime/kalıp ve 6 gerçek diyalog artık cebinde!', 'Pasaport diyaloğunu son kez oynayıp 30 günü kapat 🎉'] }
+    ];
+
+    /* =========================================================================
+       MODÜL 3: DURUM YÖNETİMİ & LOCALSTORAGE (STATE_STORE)
+       ========================================================================= */
+    const STORAGE_KEY = 'sifirdan_ingilizce_v1';
+
+    const DEFAULT_STATE = {
+      activeTab: 'roadmap',
+      activeUnitId: null,
+      activeStage: 'logic',
+      wordViewMode: 'card',         // card (flashcard) | list
+      warmupDone: false,
+      soundEnabled: true,
+      showPhonetic: true,
+      darkMode: false,
+      xp: 0,
+      streak: 0,
+      lastStudyDate: null,
+      completedStages: {},
+      completedDays: {},
+      hardWords: [],
+      planFilter: 'all',
+      dictUnitFilter: 'all',
+      dictSearch: ''
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_STATE };
+        const parsed = JSON.parse(raw);
+        return {
+          ...DEFAULT_STATE,
+          ...parsed,
+          completedStages: parsed.completedStages || {},
+          completedDays: parsed.completedDays || {},
+          hardWords: Array.isArray(parsed.hardWords) ? parsed.hardWords : []
+        };
+      } catch (e) {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    let state = loadState();
+
+    function shuffleArray(list) {
+      const arr = [...list];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // Ephemeral runtime state for interactive exercises
+    let exerciseState = {
+      wordCardIndex: 0,
+      activeGame: 0, // 0: Matching, 1: Listening, 2: Builder, 3: Scenarios
+      matchRound: 0,
+      matchSelectedEn: null,
+      matchSelectedTr: null,
+      matchMatchedIds: [],
+      matchWrongHint: null,
+      matchAllDone: false,
+      listenQuestions: null,
+      listenIndex: 0,
+      listenAnswered: null,
+      listenRevealedText: false,
+      builderIndex: 0,
+      builderPicked: [],
+      builderChecked: null,
+      builderWrongCount: 0,
+      builderHintText: null,
+      scenarioIndex: 0,
+      scenarioAnswered: null,
+      scenarioOptionsCache: {},
+      dialogueStep: 0,
+      dialogueHistory: [],
+      dialogueHint: null,
+      dialogueDone: false,
+      dialogueShowTr: false,
+      dialogueChoicesCache: {},
+      reviewQuiz: null
+    };
+
+    function resetExerciseState() {
+      exerciseState = {
+        wordCardIndex: 0,
+        activeGame: 0,
+        matchRound: 0,
+        matchSelectedEn: null,
+        matchSelectedTr: null,
+        matchMatchedIds: [],
+        matchWrongHint: null,
+        matchAllDone: false,
+        listenQuestions: null,
+        listenIndex: 0,
+        listenAnswered: null,
+        listenRevealedText: false,
+        builderIndex: 0,
+        builderPicked: [],
+        builderChecked: null,
+        builderWrongCount: 0,
+        builderHintText: null,
+        scenarioIndex: 0,
+        scenarioAnswered: null,
+        scenarioOptionsCache: {},
+        dialogueStep: 0,
+        dialogueHistory: [],
+        dialogueHint: null,
+        dialogueDone: false,
+        dialogueShowTr: false,
+        dialogueChoicesCache: {},
+        reviewQuiz: null
+      };
+    }
+
+    function getAllWords() {
+      const list = [];
+      CURRICULUM.forEach((u) => {
+        u.words.forEach((w) => {
+          list.push({ ...w, unitId: u.id, unitNumber: u.number, unitTitle: u.title });
+        });
+      });
+      return list;
+    }
+
+    const ALL_WORDS = getAllWords();
+    const WORD_MAP = Object.fromEntries(ALL_WORDS.map((w) => [w.id, w]));
+
+    function getUnit(unitId) {
+      return CURRICULUM.find((u) => u.id === unitId) || CURRICULUM[0];
+    }
+
+    function ensureListeningQuestions(unit) {
+      if (exerciseState.listenQuestions && exerciseState.listenQuestions.unitId === unit.id) {
+        return exerciseState.listenQuestions.items;
+      }
+      const picked = shuffleArray(unit.words).slice(0, 3);
+      const items = picked.map((target) => {
+        const distractors = shuffleArray(unit.words.filter((w) => w.id !== target.id)).slice(0, 2);
+        return { word: target, options: shuffleArray([target, ...distractors]) };
+      });
+      exerciseState.listenQuestions = { unitId: unit.id, items };
+      return items;
+    }
+
+    function getScenarioOptions(unit, sIdx) {
+      const key = `${unit.id}:${sIdx}`;
+      if (!exerciseState.scenarioOptionsCache[key]) {
+        exerciseState.scenarioOptionsCache[key] = shuffleArray(unit.scenarios[sIdx].options);
+      }
+      return exerciseState.scenarioOptionsCache[key];
+    }
+
+    function getDialogueChoices(unit, stepIdx) {
+      const key = `${unit.id}:${stepIdx}`;
+      if (!exerciseState.dialogueChoicesCache[key]) {
+        exerciseState.dialogueChoicesCache[key] = shuffleArray(unit.dialogue.steps[stepIdx].choices);
+      }
+      return exerciseState.dialogueChoicesCache[key];
+    }
+
+    function getTodayStr() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function recordActivity(xpGain) {
+      const today = getTodayStr();
+      if (state.lastStudyDate !== today) {
+        if (state.lastStudyDate) {
+          const prev = new Date(state.lastStudyDate + 'T00:00:00');
+          const now = new Date(today + 'T00:00:00');
+          const diffDays = Math.round((now - prev) / 86400000);
+          state.streak = diffDays === 1 ? state.streak + 1 : 1;
+        } else {
+          state.streak = 1;
+        }
+        state.lastStudyDate = today;
+      }
+      if (xpGain > 0) state.xp += xpGain;
+      saveState();
+      updateHeaderStats();
+    }
+
+    function markStageComplete(unitId, stage) {
+      const key = `${unitId}:${stage}`;
+      const isNew = !state.completedStages[key];
+      state.completedStages[key] = true;
+
+      const nextMatchingDay = STUDY_PLAN.find((d) => d.unitId === unitId && d.stage === stage && !state.completedDays[d.day]);
+      if (nextMatchingDay) {
+        state.completedDays[nextMatchingDay.day] = true;
+      }
+
+      if (isNew) {
+        recordActivity(25);
+        showToast('Harika! +25 XP kazandın ⚡');
+      } else {
+        recordActivity(0);
+      }
+    }
+
+    function getUnitProgress(unitId) {
+      const stages = ['logic', 'words', 'practice', 'dialogue'];
+      const done = stages.filter((s) => state.completedStages[`${unitId}:${s}`]).length;
+      return { done, total: stages.length, pct: Math.round((done / stages.length) * 100) };
+    }
+
+    function toggleHardWord(wordId, silent) {
+      if (!WORD_MAP[wordId]) return;
+      const idx = state.hardWords.indexOf(wordId);
+      if (idx >= 0) {
+        state.hardWords.splice(idx, 1);
+        if (!silent) showToast('Tekrar kutusundan çıkarıldı');
+      } else {
+        state.hardWords.push(wordId);
+        if (!silent) showToast('Zorlandıklarım kutusuna eklendi 🎯');
+      }
+      saveState();
+      updateReviewBadge();
+    }
+
+    function addHardWordSilent(wordId) {
+      if (!wordId || !WORD_MAP[wordId]) return;
+      if (!state.hardWords.includes(wordId)) {
+        state.hardWords.push(wordId);
+        saveState();
+        updateReviewBadge();
+      }
+    }
+
+    /* =========================================================================
+       MODÜL 4: SES MOTORU (iPhone 12 / iOS Safari Uyumlu Web Speech API)
+       ========================================================================= */
+    let cachedEnglishVoice = null;
+    let activeSpeakingEl = null;
+
+    function pickBestEnglishVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+
+      const preferredNames = ['Samantha', 'Nicky', 'Aaron', 'Alex', 'Google US English', 'Daniel', 'Karen'];
+      for (const name of preferredNames) {
+        const found = voices.find((v) => v.name && v.name.includes(name) && v.lang.startsWith('en'));
+        if (found) return found;
+      }
+      return voices.find((v) => v.lang === 'en-US') ||
+             voices.find((v) => v.lang === 'en-GB') ||
+             voices.find((v) => v.lang && v.lang.startsWith('en')) ||
+             null;
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        cachedEnglishVoice = pickBestEnglishVoice();
+      };
+      cachedEnglishVoice = pickBestEnglishVoice();
+    }
+
+    function speakEnglish(text, rate = 0.95, triggerEl = null) {
+      if (!state.soundEnabled) {
+        showToast('Ses kapalı — dinlemek için üstten sesi aç 🔊');
+        return;
+      }
+      if (!('speechSynthesis' in window)) {
+        showToast('Bu tarayıcı sesli okumayı desteklemiyor.');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        if (activeSpeakingEl) {
+          activeSpeakingEl.classList.remove('is-speaking');
+          activeSpeakingEl = null;
+        }
+
+        const cleanText = String(text).replace(/\.\.\./g, '').replace(/\s*\/\s*/g, ', ');
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        utter.lang = 'en-US';
+        utter.rate = rate;
+        utter.pitch = 1.0;
+
+        if (!cachedEnglishVoice) cachedEnglishVoice = pickBestEnglishVoice();
+        if (cachedEnglishVoice) utter.voice = cachedEnglishVoice;
+
+        if (triggerEl) {
+          activeSpeakingEl = triggerEl;
+          triggerEl.classList.add('is-speaking');
+        }
+
+        const cleanup = () => {
+          if (activeSpeakingEl) {
+            activeSpeakingEl.classList.remove('is-speaking');
+            activeSpeakingEl = null;
+          }
+        };
+        utter.onend = cleanup;
+        utter.onerror = cleanup;
+
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast('Ses çalınamadı, tekrar dokun.');
+      }
+    }
+
+    /* =========================================================================
+       MODÜL 5: YARDIMCI ARAYÜZ FONKSİYONLARI
+       ========================================================================= */
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const inner = document.getElementById('toastInner');
+      inner.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function applyTheme() {
+      const isDark = !!state.darkMode;
+      document.documentElement.classList.toggle('dark', isDark);
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0F1216' : '#F7F6F2');
+      const icon = document.getElementById('themeIcon');
+      if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+    }
+
+    function updateHeaderStats() {
+      applyTheme();
+      document.getElementById('statStreak').textContent = state.streak;
+      document.getElementById('statXp').textContent = state.xp;
+
+      const soundBtn = document.getElementById('btnToggleSound');
+      const soundIcon = document.getElementById('soundIcon');
+      const soundLabel = document.getElementById('soundLabel');
+      if (state.soundEnabled) {
+        soundBtn.className = 'tap-btn h-9 px-2.5 rounded-lg border border-brand-border bg-brand-soft text-brand-dark text-xs font-semibold flex items-center gap-1.5';
+        soundIcon.textContent = '🔊';
+        soundLabel.textContent = 'Ses Açık';
+      } else {
+        soundBtn.className = 'tap-btn h-9 px-2.5 rounded-lg border border-line bg-surface text-muted text-xs font-semibold flex items-center gap-1.5';
+        soundIcon.textContent = '🔇';
+        soundLabel.textContent = 'Sessiz';
+      }
+
+      const phBtn = document.getElementById('btnTogglePhonetic');
+      if (state.showPhonetic) {
+        phBtn.className = 'tap-btn h-9 px-2.5 rounded-lg border border-brand-border bg-brand-soft text-brand-dark text-xs font-semibold flex items-center gap-1';
+        phBtn.title = 'Türkçe okunuş ipucu açık';
+      } else {
+        phBtn.className = 'tap-btn h-9 px-2.5 rounded-lg border border-line bg-surface text-muted text-xs font-semibold flex items-center gap-1 line-through';
+        phBtn.title = 'Türkçe okunuş ipucu kapalı';
+      }
+    }
+
+    function updateReviewBadge() {
+      const badge = document.getElementById('reviewBadge');
+      const count = state.hardWords.length;
+      if (count > 0) {
+        badge.textContent = count > 99 ? '99+' : count;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function updateBottomNav() {
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const isActive = btn.dataset.tab === state.activeTab && !state.activeUnitId;
+        if (isActive) {
+          btn.classList.add('text-brand-dark', 'bg-brand-soft');
+          btn.classList.remove('text-muted');
+        } else {
+          btn.classList.remove('text-brand-dark', 'bg-brand-soft');
+          btn.classList.add('text-muted');
+        }
+      });
+    }
+
+    /* =========================================================================
+       MODÜL 6: SAYFA & BİLEŞEN RENDERER'LARI
+       ========================================================================= */
+    function renderApp() {
+      updateHeaderStats();
+      updateReviewBadge();
+      updateBottomNav();
+
+      const main = document.getElementById('mainContent');
+      if (state.activeUnitId === 'warmup') {
+        main.innerHTML = renderWarmupView();
+        bindWarmupEvents();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        return;
+      }
+
+      if (state.activeUnitId) {
+        main.innerHTML = renderUnitView(getUnit(state.activeUnitId));
+        bindUnitEvents(getUnit(state.activeUnitId));
+        return;
+      }
+
+      if (state.activeTab === 'roadmap') {
+        main.innerHTML = renderRoadmapView();
+        bindRoadmapEvents();
+      } else if (state.activeTab === 'plan') {
+        main.innerHTML = renderPlanView();
+        bindPlanEvents();
+      } else if (state.activeTab === 'review') {
+        main.innerHTML = renderReviewView();
+        bindReviewEvents();
+      } else if (state.activeTab === 'dictionary') {
+        main.innerHTML = renderDictionaryView();
+        bindDictionaryEvents();
+      }
+    }
+
+    /* ---------- VIEW 0: ÜNİTE 0 — 60 SANİYELİK ISINMA ---------- */
+    function renderWarmupView() {
+      return `
+        <div class="space-y-4 fade-up">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" id="btnBackFromWarmup" class="tap-btn h-9 px-3 rounded-lg bg-surface border border-line text-xs font-semibold text-ink flex items-center gap-1.5">
+              <span aria-hidden="true">←</span> Dersler
+            </button>
+            <span class="text-xs font-bold text-brand-dark uppercase">Ünite 0 • 1 Dakika</span>
+          </div>
+
+          <section class="bg-surface rounded-2xl border border-line p-4 space-y-3.5">
+            <div>
+              <p class="text-[11px] font-bold uppercase text-brand-dark">Başlamadan Önce Bilmen Gereken 4 Şey</p>
+              <h2 class="text-lg font-bold text-ink mt-0.5">İngilizce Neden Yazıldığı Gibi Okunmaz?</h2>
+              <p class="text-xs text-muted mt-1 leading-relaxed">Sıfırdan başlayan herkesin ilk şoku budur. Şu 4 kısa kuralı bil, kafa tamamen rahatlasın:</p>
+            </div>
+
+            <div class="space-y-2.5">
+              ${WARMUP_RULES.map((r) => `
+                <div class="p-3.5 rounded-xl bg-canvas border border-line space-y-2">
+                  <h3 class="text-sm font-bold text-ink">${escapeHtml(r.title)}</h3>
+                  <p class="text-xs text-muted leading-relaxed">${escapeHtml(r.desc)}</p>
+                  <div class="flex items-center justify-between gap-2 pt-1">
+                    <div>
+                      <span class="text-sm font-bold text-ink">${escapeHtml(r.exampleEn)}</span>
+                      <span class="text-xs text-brand-dark font-semibold ml-1.5">→ ${escapeHtml(r.examplePh)}</span>
+                    </div>
+                    <button
+                      type="button"
+                      data-speak="${escapeHtml(r.exampleEn)}"
+                      data-rate="0.88"
+                      class="tap-btn px-2.5 py-1.5 rounded-lg bg-brand-soft text-brand-dark text-xs font-bold shrink-0"
+                    >🔊 Dinle</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <button
+              type="button"
+              id="btnCompleteWarmup"
+              class="tap-btn w-full h-12 rounded-xl bg-brand hover:bg-brand-dark text-white font-semibold text-sm flex items-center justify-center gap-2"
+            >
+              <span>Mantığı Kaptım! Ünite 1'e Başla →</span>
+            </button>
+          </section>
+        </div>
+      `;
+    }
+
+    function bindWarmupEvents() {
+      document.getElementById('btnBackFromWarmup')?.addEventListener('click', () => {
+        state.activeUnitId = null;
+        saveState();
+        renderApp();
+      });
+      document.querySelectorAll('[data-speak]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          speakEnglish(btn.dataset.speak, parseFloat(btn.dataset.rate || '0.9'), btn);
+        });
+      });
+      document.getElementById('btnCompleteWarmup')?.addEventListener('click', () => {
+        if (!state.warmupDone) {
+          state.warmupDone = true;
+          recordActivity(15);
+          showToast('Süper başlangıç! +15 XP ⚡');
+        }
+        openUnit('u1', 'logic');
+      });
+    }
+
+    /* ---------- VIEW 1: YOL HARİTASI (DERSLER) ---------- */
+    function getNextRecommendedStep() {
+      for (const unit of CURRICULUM) {
+        for (const stage of ['logic', 'words', 'practice', 'dialogue']) {
+          if (!state.completedStages[`${unit.id}:${stage}`]) {
+            return { unit, stage };
+          }
+        }
+      }
+      return { unit: CURRICULUM[0], stage: 'dialogue', allDone: true };
+    }
+
+    function getStageLabel(stage) {
+      const map = {
+        logic: '1. Konu Anlatımı',
+        words: '2. Kelimeler',
+        practice: '3. Oyunlar',
+        dialogue: '4. Diyalog'
+      };
+      return map[stage] || 'Ders';
+    }
+
+    function renderRoadmapView() {
+      const totalStages = CURRICULUM.length * 4;
+      const doneStages = Object.keys(state.completedStages).filter((k) => state.completedStages[k]).length;
+      const overallPct = Math.round((doneStages / totalStages) * 100);
+      const next = getNextRecommendedStep();
+      const doneDaysCount = Object.keys(state.completedDays).filter((k) => state.completedDays[k]).length;
+
+      return `
+        <div class="space-y-4 fade-up">
+          <!-- Hero Continue Card -->
+          <section class="bg-surface rounded-2xl border border-line p-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wide text-brand-dark">
+                  ${next.allDone ? 'Tüm Üniteler Tamamlandı 🎉' : 'Kaldığın Yerden Devam Et'}
+                </p>
+                <h2 class="text-lg font-bold text-ink mt-0.5">
+                  Ünite ${next.unit.number}: ${escapeHtml(next.unit.title)}
+                </h2>
+                <p class="text-sm text-muted mt-0.5">
+                  Sıradaki adım: <span class="font-semibold text-ink">${getStageLabel(next.stage)}</span> • ~${next.unit.estimatedMin} dk
+                </p>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-brand-soft flex items-center justify-center text-2xl shrink-0" aria-hidden="true">
+                ${next.unit.emoji}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="btnContinueLesson"
+              data-unit="${next.unit.id}"
+              data-stage="${next.stage}"
+              class="tap-btn mt-3.5 w-full h-12 rounded-xl bg-brand hover:bg-brand-dark text-white font-semibold text-sm flex items-center justify-center gap-2"
+            >
+              <span>${!state.warmupDone && doneStages === 0 ? 'Önce 1 Dk Isınma ile Başla' : doneStages === 0 ? 'İlk Derse Başla' : 'Derse Devam Et'}</span>
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <div class="mt-3.5 pt-3 border-t border-line">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="text-muted font-medium">Genel Kurs İlerlemesi</span>
+                <span class="font-bold text-ink">%${overallPct} • ${doneDaysCount}/30 Gün</span>
+              </div>
+              <div class="w-full h-2 bg-canvas rounded-full overflow-hidden">
+                <div class="h-full bg-brand rounded-full transition-all duration-300" style="width: ${overallPct}%"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Ünite 0 Warmup Card -->
+          <button
+            type="button"
+            id="btnOpenWarmup"
+            class="tap-btn w-full text-left bg-surface rounded-2xl border ${state.warmupDone ? 'border-ok/40' : 'border-brand-border'} p-3.5 flex items-center justify-between gap-3"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl ${state.warmupDone ? 'bg-ok-soft' : 'bg-accent-soft'} flex items-center justify-center text-xl shrink-0" aria-hidden="true">
+                ${state.warmupDone ? '✅' : '⚡'}
+              </div>
+              <div class="min-w-0">
+                <p class="text-[11px] font-bold uppercase ${state.warmupDone ? 'text-ok' : 'text-accent-text'}">Ünite 0 • 1 Dakikalık Isınma</p>
+                <p class="text-sm font-bold text-ink truncate">İngilizce Neden Yazıldığı Gibi Okunmaz?</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-brand-dark shrink-0">${state.warmupDone ? 'Tekrar' : 'Oku →'}</span>
+          </button>
+
+          <!-- Units List -->
+          <section>
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="text-sm font-bold text-ink">6 Ünitelik Yol Haritası</h3>
+              <span class="text-xs text-muted">60 kelime • 6 diyalog</span>
+            </div>
+
+            <div class="space-y-3">
+              ${CURRICULUM.map((unit) => {
+                const prog = getUnitProgress(unit.id);
+                const isDone = prog.done === prog.total;
+                return `
+                  <article class="bg-surface rounded-2xl border ${isDone ? 'border-ok/40' : 'border-line'} p-4">
+                    <div class="flex items-start gap-3">
+                      <div class="w-11 h-11 rounded-xl ${isDone ? 'bg-ok-soft' : 'bg-canvas'} flex items-center justify-center text-2xl shrink-0" aria-hidden="true">
+                        ${isDone ? '✅' : unit.emoji}
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-[11px] font-bold uppercase tracking-wide ${isDone ? 'text-ok' : 'text-brand-dark'}">
+                            Ünite ${unit.number}
+                          </span>
+                          <span class="text-[11px] font-semibold text-muted">${prog.done}/4 aşama</span>
+                        </div>
+                        <h4 class="text-[15px] font-bold text-ink leading-snug mt-0.5">${escapeHtml(unit.title)}</h4>
+                        <p class="text-xs text-muted mt-0.5">${escapeHtml(unit.subtitle)}</p>
+
+                        <div class="mt-3 grid grid-cols-4 gap-1.5">
+                          ${[
+                            { key: 'logic', label: 'Konu' },
+                            { key: 'words', label: 'Kelime' },
+                            { key: 'practice', label: 'Oyun' },
+                            { key: 'dialogue', label: 'Diyalog' }
+                          ].map((st) => {
+                            const done = !!state.completedStages[`${unit.id}:${st.key}`];
+                            return `
+                              <button
+                                type="button"
+                                data-open-unit="${unit.id}"
+                                data-open-stage="${st.key}"
+                                class="tap-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold border text-center ${
+                                  done
+                                    ? 'bg-ok-soft border-ok/30 text-ok'
+                                    : 'bg-canvas border-line text-ink hover:border-brand'
+                                }"
+                              >
+                                ${done ? '✓ ' : ''}${st.label}
+                              </button>
+                            `;
+                          }).join('')}
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function bindRoadmapEvents() {
+      const btnCont = document.getElementById('btnContinueLesson');
+      if (btnCont) {
+        btnCont.addEventListener('click', () => {
+          const doneStages = Object.keys(state.completedStages).filter((k) => state.completedStages[k]).length;
+          if (!state.warmupDone && doneStages === 0) {
+            state.activeUnitId = 'warmup';
+            saveState();
+            renderApp();
+            return;
+          }
+          openUnit(btnCont.dataset.unit, btnCont.dataset.stage);
+        });
+      }
+      document.getElementById('btnOpenWarmup')?.addEventListener('click', () => {
+        state.activeUnitId = 'warmup';
+        saveState();
+        renderApp();
+      });
+      document.querySelectorAll('[data-open-unit]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openUnit(btn.dataset.openUnit, btn.dataset.openStage);
+        });
+      });
+    }
+
+    function openUnit(unitId, stage = 'logic') {
+      state.activeUnitId = unitId;
+      state.activeStage = stage;
+      resetExerciseState();
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    /* ---------- VIEW 2: ÜNİTE İÇİ (4 AŞAMALI DERS) ---------- */
+    function renderUnitView(unit) {
+      const stages = [
+        { id: 'logic', label: '1. Konu' },
+        { id: 'words', label: '2. Kelime' },
+        { id: 'practice', label: '3. Oyun' },
+        { id: 'dialogue', label: '4. Diyalog' }
+      ];
+
+      let stageBody = '';
+      if (state.activeStage === 'logic') stageBody = renderStageLogic(unit);
+      else if (state.activeStage === 'words') stageBody = renderStageWords(unit);
+      else if (state.activeStage === 'practice') stageBody = renderStagePractice(unit);
+      else if (state.activeStage === 'dialogue') stageBody = renderStageDialogue(unit);
+
+      return `
+        <div class="space-y-4 fade-up">
+          <div class="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              id="btnBackToRoadmap"
+              class="tap-btn h-9 px-3 rounded-lg bg-surface border border-line text-xs font-semibold text-ink flex items-center gap-1.5"
+            >
+              <span aria-hidden="true">←</span> Dersler
+            </button>
+            <div class="text-right min-w-0">
+              <p class="text-[11px] font-bold text-brand-dark uppercase">Ünite ${unit.number}</p>
+              <p class="text-xs font-bold text-ink truncate">${escapeHtml(unit.title)}</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5 bg-surface p-1.5 rounded-xl border border-line">
+            ${stages.map((st) => {
+              const active = state.activeStage === st.id;
+              const done = !!state.completedStages[`${unit.id}:${st.id}`];
+              return `
+                <button
+                  type="button"
+                  data-switch-stage="${st.id}"
+                  class="tap-btn py-2 px-1 rounded-lg text-[11px] font-bold text-center transition-colors ${
+                    active
+                      ? 'bg-brand text-white'
+                      : done
+                        ? 'bg-ok-soft text-ok'
+                        : 'text-muted hover:text-ink'
+                  }"
+                >
+                  ${done && !active ? '✓ ' : ''}${st.label}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${stageBody}
+        </div>
+      `;
+    }
+
+    function renderStageLogic(unit) {
+      const lc = unit.logicCard;
+      return `
+        <section class="bg-surface rounded-2xl border border-line p-4 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-10 h-10 rounded-xl bg-brand-soft flex items-center justify-center text-xl shrink-0" aria-hidden="true">💡</span>
+            <div>
+              <p class="text-[11px] font-bold uppercase text-brand-dark">Konu Anlatımı • Mala Anlatır Gibi</p>
+              <h2 class="text-base font-bold text-ink leading-snug">${escapeHtml(lc.headline)}</h2>
+            </div>
+          </div>
+
+          <p class="text-sm text-muted leading-relaxed">${escapeHtml(lc.intro)}</p>
+
+          <!-- Core Rules -->
+          <div class="space-y-2.5">
+            ${lc.points.map((pt) => `
+              <div class="p-3.5 rounded-xl bg-canvas border border-line">
+                <h3 class="text-sm font-bold text-ink">${escapeHtml(pt.title)}</h3>
+                <p class="text-sm text-muted mt-1 leading-relaxed">${escapeHtml(pt.text)}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Visual Formula / Pattern Table -->
+          ${lc.formulaTable ? `
+            <div class="rounded-xl border border-brand-border bg-brand-soft/40 overflow-hidden">
+              <div class="px-3.5 py-2 bg-brand-soft border-b border-brand-border/60">
+                <p class="text-xs font-bold text-brand-dark">📐 ${escapeHtml(lc.formulaTable.title)}</p>
+              </div>
+              <div class="divide-y divide-line">
+                ${lc.formulaTable.rows.map((r) => `
+                  <div class="px-3.5 py-2.5 flex items-start justify-between gap-2 bg-surface/70">
+                    <span class="text-[11px] font-bold uppercase text-muted shrink-0 w-24 pt-0.5">${escapeHtml(r.label)}</span>
+                    <div class="flex-1 min-w-0 text-right">
+                      <p class="text-xs font-bold text-ink">${escapeHtml(r.en)}</p>
+                      <p class="text-[11px] text-muted">${escapeHtml(r.tr)}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Audio Live Examples -->
+          ${lc.audioExamples && lc.audioExamples.length ? `
+            <div class="space-y-2">
+              <p class="text-xs font-bold uppercase tracking-wide text-muted px-0.5">🎧 Canlı Sesli Örnekler</p>
+              ${lc.audioExamples.map((ex) => `
+                <div class="p-3 rounded-xl bg-canvas border border-line space-y-1.5">
+                  <p class="text-sm font-bold text-ink">${escapeHtml(ex.en)}</p>
+                  ${state.showPhonetic ? `<p class="text-[11px] font-semibold text-brand-dark">Okunuş: ${escapeHtml(ex.ph)}</p>` : ''}
+                  <p class="text-xs text-muted">${escapeHtml(ex.tr)}</p>
+                  <div class="pt-1 flex items-center gap-2">
+                    <button type="button" data-speak="${escapeHtml(ex.en)}" data-rate="0.92" class="tap-btn px-3 py-1.5 rounded-lg bg-brand-soft text-brand-dark text-[11px] font-bold">🔊 Dinle</button>
+                    <button type="button" data-speak="${escapeHtml(ex.en)}" data-rate="0.68" class="tap-btn px-2.5 py-1.5 rounded-lg bg-surface border border-line text-ink text-[11px] font-semibold">🐢 Yavaş</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <!-- Common Mistake Box -->
+          ${lc.commonMistake ? `
+            <div class="p-3.5 rounded-xl bg-err-soft/70 border border-err/25 space-y-2">
+              <p class="text-xs font-bold text-err">🚫 Bunu Sakın Böyle Deme!</p>
+              <div class="text-xs space-y-1">
+                <p class="text-ink"><span class="font-bold text-err">✗ Yanlış:</span> <span class="font-semibold">${escapeHtml(lc.commonMistake.wrong)}</span> — <span class="text-muted">${escapeHtml(lc.commonMistake.wrongMeaning)}</span></p>
+                <p class="text-ink"><span class="font-bold text-ok">✓ Doğru:</span> <span class="font-bold">${escapeHtml(lc.commonMistake.right)}</span> — <span class="text-muted">${escapeHtml(lc.commonMistake.rightNote)}</span></p>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="p-3.5 rounded-xl bg-accent-soft border border-accent/20 text-xs text-accent-text leading-relaxed font-medium">
+            ${escapeHtml(lc.proTip)}
+          </div>
+
+          <button
+            type="button"
+            id="btnLogicNext"
+            class="tap-btn w-full h-12 rounded-xl bg-brand hover:bg-brand-dark text-white font-semibold text-sm flex items-center justify-center gap-2"
+          >
+            <span>Konuyu Kaptım, Kelimelere Geç</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </section>
+      `;
+    }
+
+    function renderWordCardHtml(w) {
+      const isHard = state.hardWords.includes(w.id);
+      return `
+        <article class="bg-surface rounded-2xl border border-line p-4">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <h3 class="text-lg font-bold text-ink leading-tight">${escapeHtml(w.en)}</h3>
+              ${state.showPhonetic ? `<p class="text-xs font-semibold text-brand-dark mt-0.5">Okunuş: ${escapeHtml(w.ph)}</p>` : ''}
+              <p class="text-sm font-semibold text-ink/90 mt-1.5">${escapeHtml(w.tr)}</p>
+            </div>
+            <button
+              type="button"
+              data-bookmark-word="${w.id}"
+              aria-label="${isHard ? 'Zorlandıklarım kutusundan çıkar' : 'Zorlandıklarım kutusuna ekle'}"
+              class="tap-btn w-9 h-9 rounded-lg border ${isHard ? 'bg-accent-soft border-accent/40 text-accent-text' : 'bg-canvas border-line text-muted'} flex items-center justify-center text-base shrink-0"
+              title="Tekrar kutusuna ekle"
+            >
+              ${isHard ? '★' : '☆'}
+            </button>
+          </div>
+
+          <p class="text-xs text-muted mt-2 leading-relaxed bg-canvas rounded-lg px-3 py-2">${escapeHtml(w.note)}</p>
+
+          <div class="mt-3 flex items-center gap-2">
+            <button
+              type="button"
+              data-speak="${escapeHtml(w.en)}"
+              data-rate="0.95"
+              class="tap-btn flex-1 h-10 rounded-xl border border-brand-border bg-brand-soft text-brand-dark text-xs font-bold flex items-center justify-center gap-1.5"
+            >
+              <span aria-hidden="true">🔊</span> Dinle
+            </button>
+            <button
+              type="button"
+              data-speak="${escapeHtml(w.en)}"
+              data-rate="0.68"
+              class="tap-btn h-10 px-3.5 rounded-xl border border-line bg-canvas text-ink text-xs font-semibold flex items-center justify-center gap-1"
+            >
+              <span aria-hidden="true">🐢</span> Yavaş
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderStageWords(unit) {
+      const mode = state.wordViewMode || 'card';
+      const idx = Math.max(0, Math.min(exerciseState.wordCardIndex, unit.words.length - 1));
+      const current = unit.words[idx];
+      const isLast = idx === unit.words.length - 1;
+
+      return `
+        <section class="space-y-3.5">
+          <!-- Mode Switcher (Flashcard vs List) -->
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-semibold text-muted">${unit.words.length} temel kelime/kalıp</p>
+            <div class="inline-flex bg-surface border border-line rounded-lg p-0.5">
+              <button type="button" data-word-mode="card" class="tap-btn px-2.5 py-1 rounded-md text-[11px] font-bold ${mode === 'card' ? 'bg-brand text-white' : 'text-muted'}">Kart Kart</button>
+              <button type="button" data-word-mode="list" class="tap-btn px-2.5 py-1 rounded-md text-[11px] font-bold ${mode === 'list' ? 'bg-brand text-white' : 'text-muted'}">Hepsi</button>
+            </div>
+          </div>
+
+          ${mode === 'card' ? `
+            <!-- Progress Dots -->
+            <div class="flex items-center gap-1">
+              ${unit.words.map((_, i) => `
+                <div class="h-1.5 flex-1 rounded-full ${i <= idx ? 'bg-brand' : 'bg-line'}"></div>
+              `).join('')}
+            </div>
+
+            <div class="text-center text-xs font-bold text-muted">Kart ${idx + 1} / ${unit.words.length}</div>
+
+            ${renderWordCardHtml(current)}
+
+            <div class="flex gap-2">
+              <button
+                type="button"
+                id="btnPrevWordCard"
+                ${idx === 0 ? 'disabled' : ''}
+                class="tap-btn h-12 px-4 rounded-xl border border-line bg-surface text-xs font-bold ${idx === 0 ? 'text-muted/40' : 'text-ink'}"
+              >← Önceki</button>
+              ${isLast ? `
+                <button
+                  type="button"
+                  id="btnWordsNext"
+                  class="tap-btn flex-1 h-12 rounded-xl bg-brand hover:bg-brand-dark text-white font-semibold text-sm flex items-center justify-center gap-2"
+                >
+                  <span>Kelimeler Tamam, Oyunlara Geç →</span>
+                </button>
+              ` : `
+                <button
+                  type="button"
+                  id="btnNextWordCard"
+                  class="tap-btn flex-1 h-12 rounded-xl bg-brand hover:bg-brand-dark text-white font-semibold text-sm"
+                >Dinledim, Sonraki →</button>
+              `}
+            </div>
+          ` : `
+            ${unit.words.map((w) => renderWordCardHtml(w)).join('')}
+
+            <button
+              type="button"
+              id="btnWordsNext"
+              class="tap-btn w-full h-12 rounded-xl bg-brand hover:bg-brand-dark text-white font-semibold text-sm flex items-center justify-center gap-2"
+            >
+              <span>Kelimeler Tamam, Oyunlara Geç</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          `}
+        </section>
+      `;
+    }
+
+    function renderStagePractice(unit) {
+      // 1. Matching Game (2 rounds: 5 + 5 = all 10 words!)
+      const roundOffset = exerciseState.matchRound * 5;
+      const pairs = unit.words.slice(roundOffset, roundOffset + 5);
+      const trOrder = [...pairs].sort((a, b) => (a.tr.length * 7 + a.tr.charCodeAt(0)) - (b.tr.length * 7 + b.tr.charCodeAt(0)));
+      const matchDone = exerciseState.matchAllDone;
+
+      // 2. Listening Quiz (3 questions)
+      const listenItems = ensureListeningQuestions(unit);
+      const lIdx = Math.min(exerciseState.listenIndex, listenItems.length - 1);
+      const lItem = listenItems[lIdx];
+      const listenDone = exerciseState.listenIndex >= listenItems.length;
+
+      // 3. Sentence Builder
+      const builders = unit.sentenceBuilders;
+      const bIdx = Math.min(exerciseState.builderIndex, builders.length - 1);
+      const bItem = builders[bIdx];
+      const buildersDone = exerciseState.builderIndex >= builders.length;
+
+      // 4. Scenarios
+      const scenarios = unit.scenarios;
+      const sIdx = Math.min(exerciseState.scenarioIndex, scenarios.length - 1);
+      const sItem = scenarios[sIdx];
+      const scenariosDone = exerciseState.scenarioIndex >= scenarios.length;
+
+      const gamesCompleted = [matchDone, listenDone, buildersDone, scenariosDone];
+      const gamesCompletedCount = gamesCompleted.filter(Boolean).length;
+      const allGamesDone = gamesCompletedCount === 4;
+      const gIdx = exerciseState.activeGame || 0;
+      const gameTabs = [
+        { idx: 0, label: '1. Eşleştir', done: matchDone },
+        { idx: 1, label: '2. Kulak', done: listenDone },
+        { idx: 2, label: '3. Cümle', done: buildersDone },
+        { idx: 3, label: '4. Durum', done: scenariosDone }
+      ];
+
+      return `
+        <div class="space-y-4">
+          <!-- Focused 4-Game Selector -->
+          <div class="bg-surface rounded-2xl border border-line p-2 space-y-2">
+            <div class="flex items-center justify-between px-1.5">
+              <span class="text-xs font-bold text-ink">Oyun ${gIdx + 1} / 4</span>
+              <span class="text-xs font-bold ${allGamesDone ? 'text-ok' : 'text-brand-dark'}">${gamesCompletedCount}/4 bitti</span>
+            </div>
+            <div class="grid grid-cols-4 gap-1">
+              ${gameTabs.map((t) => `
+                <button
+                  type="button"
+                  data-select-game="${t.idx}"
+                  class="tap-btn py-2 px-1 rounded-xl text-[11px] font-bold text-center border ${
+                    gIdx === t.idx
+                      ? 'bg-brand text-white border-brand'
+                      : t.done
+                        ? 'bg-ok-soft text-ok border-ok/30'
+                        : 'bg-canvas text-muted border-line'
+                  }"
+                >${t.done && gIdx !== t.idx ? '✓ ' : ''}${t.label}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${gIdx === 0 ? `
+          <!-- GAME 1: EŞLEŞTİRME (2 TUR = TÜM 10 KELİME) -->
+          <section class="bg-surface rounded-2xl border border-line p-4">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-bold text-ink">1. Eşleştirme (Tur ${exerciseState.matchRound + 1}/2)</h3>
+              <span class="text-xs font-semibold ${matchDone ? 'text-ok' : 'text-muted'}">
+                ${matchDone ? '10/10 bitti' : `${exerciseState.matchMatchedIds.length}/${pairs.length} eşleşti`}
+              </span>
+            </div>
+            <p class="text-xs text-muted mb-3">Soldan İngilizceyi, sağdan Türkçesini seç. Tüm 10 kelimeyi 2 turda bitiriyoruz!</p>
+
+            ${matchDone ? `
+              <div class="space-y-2.5">
+                <div class="p-3.5 rounded-xl bg-ok-soft text-ok text-sm font-semibold flex items-center justify-between">
+                  <span>✓ Süper! 10 kelimenin tamamını eşleştirdin.</span>
+                  <button type="button" id="btnResetMatch" class="tap-btn text-xs underline font-bold">Tekrar</button>
+                </div>
+                <button type="button" data-select-game="1" class="tap-btn w-full h-11 rounded-xl bg-brand text-white text-xs font-bold">2. Oyuna Geç (🎧 Kulak Testi) →</button>
+              </div>
+            ` : `
+              ${exerciseState.matchWrongHint ? `
+                <div class="mb-2.5 p-2.5 rounded-xl bg-err-soft text-err text-xs font-semibold">
+                  ${escapeHtml(exerciseState.matchWrongHint)}
+                </div>
+              ` : ''}
+              <div class="grid grid-cols-2 gap-2">
+                <div class="space-y-2">
+                  ${pairs.map((p) => {
+                    const matched = exerciseState.matchMatchedIds.includes(p.id);
+                    const selected = exerciseState.matchSelectedEn === p.id;
+                    return `
+                      <button
+                        type="button"
+                        data-match-en="${p.id}"
+                        ${matched ? 'disabled' : ''}
+                        class="tap-btn w-full min-h-[46px] px-2.5 py-2 rounded-xl border text-xs font-bold text-left leading-snug ${
+                          matched
+                            ? 'bg-ok-soft/60 border-ok/30 text-ok opacity-60'
+                            : selected
+                              ? 'bg-brand text-white border-brand'
+                              : 'bg-canvas border-line text-ink'
+                        }"
+                      >
+                        ${escapeHtml(p.en)}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+                <div class="space-y-2">
+                  ${trOrder.map((p) => {
+                    const matched = exerciseState.matchMatchedIds.includes(p.id);
+                    const selected = exerciseState.matchSelectedTr === p.id;
+                    return `
+                      <button
+                        type="button"
+                        data-match-tr="${p.id}"
+                        ${matched ? 'disabled' : ''}
+                        class="tap-btn w-full min-h-[46px] px-2.5 py-2 rounded-xl border text-xs font-semibold text-left leading-snug ${
+                          matched
+                            ? 'bg-ok-soft/60 border-ok/30 text-ok opacity-60'
+                            : selected
+                              ? 'bg-brand text-white border-brand'
+                              : 'bg-canvas border-line text-ink'
+                        }"
+                      >
+                        ${escapeHtml(p.tr)}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `}
+          </section>
+          ` : ''}
+
+          ${gIdx === 1 ? `
+          <!-- GAME 2: KULAK TESTİ (DİNLEME / LISTENING) -->
+          <section class="bg-surface rounded-2xl border border-line p-4">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-bold text-ink">2. 🎧 Kulak Testi (Duyduğunu Seç)</h3>
+              <span class="text-xs font-semibold ${listenDone ? 'text-ok' : 'text-muted'}">
+                ${Math.min(exerciseState.listenIndex, listenItems.length)}/${listenItems.length}
+              </span>
+            </div>
+
+            ${listenDone ? `
+              <div class="space-y-2.5">
+                <div class="p-3.5 rounded-xl bg-ok-soft text-ok text-sm font-semibold flex items-center justify-between">
+                  <span>✓ Kulağın alışıyor! Dinleme testi bitti.</span>
+                  <button type="button" id="btnResetListen" class="tap-btn text-xs underline font-bold">Tekrar</button>
+                </div>
+                <button type="button" data-select-game="2" class="tap-btn w-full h-11 rounded-xl bg-brand text-white text-xs font-bold">3. Oyuna Geç (Cümle Kur) →</button>
+              </div>
+            ` : `
+              <p class="text-xs text-muted mb-3">Önce 🔊 butonuna basıp sesi dinle, ne dediğini aşağıdan seç!</p>
+
+              <div class="p-3.5 rounded-xl bg-canvas border border-line text-center space-y-2.5 mb-3">
+                <div class="flex items-center justify-center gap-2">
+                  <button
+                    type="button"
+                    data-speak="${escapeHtml(lItem.word.en)}"
+                    data-rate="0.92"
+                    class="tap-btn flex-1 h-11 rounded-xl bg-brand text-white text-xs font-bold flex items-center justify-center gap-1.5"
+                  >🔊 Sesi Dinle</button>
+                  <button
+                    type="button"
+                    data-speak="${escapeHtml(lItem.word.en)}"
+                    data-rate="0.65"
+                    class="tap-btn h-11 px-3.5 rounded-xl bg-surface border border-line text-ink text-xs font-semibold"
+                  >🐢 Yavaş</button>
+                </div>
+
+                ${(exerciseState.listenRevealedText || exerciseState.listenAnswered) ? `
+                  <p class="text-sm font-bold text-ink">${escapeHtml(lItem.word.en)} ${state.showPhonetic ? `<span class="text-xs text-brand-dark font-semibold">(${escapeHtml(lItem.word.ph)})</span>` : ''}</p>
+                ` : `
+                  <button type="button" id="btnRevealListen" class="tap-btn text-[11px] font-semibold text-muted underline">
+                    Duyamıyorum / Yazısını göster
+                  </button>
+                `}
+              </div>
+
+              <div class="space-y-2">
+                ${lItem.options.map((opt) => {
+                  const ans = exerciseState.listenAnswered;
+                  let cls = 'bg-surface border-line text-ink hover:border-brand';
+                  if (ans) {
+                    if (opt.id === lItem.word.id) cls = 'bg-ok-soft border-ok text-ok';
+                    else if (ans.pickedId === opt.id) cls = 'bg-err-soft border-err text-err';
+                    else cls = 'bg-canvas border-line text-muted opacity-60';
+                  }
+                  return `
+                    <button
+                      type="button"
+                      data-listen-opt="${opt.id}"
+                      ${ans ? 'disabled' : ''}
+                      class="tap-btn w-full p-3 rounded-xl border text-left text-xs font-bold ${cls}"
+                    >${escapeHtml(opt.tr)}</button>
+                  `;
+                }).join('')}
+              </div>
+
+              ${exerciseState.listenAnswered ? `
+                <button type="button" id="btnNextListen" class="tap-btn mt-3 w-full h-11 rounded-xl bg-brand text-white text-xs font-bold">
+                  ${exerciseState.listenAnswered.isCorrect ? 'Sonraki Ses →' : 'Tekrar Dene'}
+                </button>
+              ` : ''}
+            `}
+          </section>
+          ` : ''}
+
+          ${gIdx === 2 ? `
+          <!-- GAME 3: KELİME DİZEREK CÜMLE KURMA + İPUCU -->
+          <section class="bg-surface rounded-2xl border border-line p-4">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-bold text-ink">3. Dokunarak Cümle Kur</h3>
+              <span class="text-xs font-semibold ${buildersDone ? 'text-ok' : 'text-muted'}">
+                ${Math.min(exerciseState.builderIndex, builders.length)}/${builders.length}
+              </span>
+            </div>
+
+            ${buildersDone ? `
+              <div class="space-y-2.5">
+                <div class="p-3.5 rounded-xl bg-ok-soft text-ok text-sm font-semibold flex items-center justify-between">
+                  <span>✓ Tüm cümleleri kurdun!</span>
+                  <button type="button" id="btnResetBuilder" class="tap-btn text-xs underline font-bold">Tekrar</button>
+                </div>
+                <button type="button" data-select-game="3" class="tap-btn w-full h-11 rounded-xl bg-brand text-white text-xs font-bold">4. Oyuna Geç (Gerçek Durum) →</button>
+              </div>
+            ` : `
+              <p class="text-sm font-semibold text-ink mb-3">${escapeHtml(bItem.prompt)}</p>
+
+              <div class="min-h-[54px] p-2.5 rounded-xl bg-canvas border-2 border-dashed ${
+                exerciseState.builderChecked === 'correct'
+                  ? 'border-ok bg-ok-soft/40'
+                  : exerciseState.builderChecked === 'wrong'
+                    ? 'border-err bg-err-soft/40'
+                    : 'border-line'
+              } flex flex-wrap gap-1.5 items-center mb-3">
+                ${exerciseState.builderPicked.length === 0
+                  ? '<span class="text-xs text-muted">Aşağıdaki kelimelere sırayla dokun...</span>'
+                  : exerciseState.builderPicked.map((poolIdx, pos) => `
+                      <button
+                        type="button"
+                        data-unpick-pos="${pos}"
+                        class="tap-btn px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-bold"
+                      >
+                        ${escapeHtml(bItem.pool[poolIdx])}
+                      </button>
+                    `).join('')
+                }
+              </div>
+
+              <div class="flex flex-wrap gap-2 mb-3">
+                ${bItem.pool.map((word, idx) => {
+                  const used = exerciseState.builderPicked.includes(idx);
+                  return `
+                    <button
+                      type="button"
+                      data-pick-idx="${idx}"
+                      ${used ? 'disabled' : ''}
+                      class="tap-btn px-3.5 py-2 rounded-xl border text-xs font-bold ${
+                        used
+                          ? 'bg-canvas border-line text-muted/40'
+                          : 'bg-surface border-line text-ink hover:border-brand'
+                      }"
+                    >
+                      ${escapeHtml(word)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              ${exerciseState.builderHintText ? `
+                <div class="p-2.5 rounded-xl bg-accent-soft text-accent-text text-xs font-semibold mb-2.5">
+                  💡 İpucu: ${escapeHtml(exerciseState.builderHintText)}
+                </div>
+              ` : ''}
+
+              ${exerciseState.builderChecked === 'correct' ? `
+                <div class="p-3 rounded-xl bg-ok-soft text-ok text-xs font-semibold mb-2.5 flex items-center justify-between gap-2">
+                  <span>✓ Doğru! "${escapeHtml(bItem.spoken)}"</span>
+                  <button type="button" data-speak="${escapeHtml(bItem.spoken)}" data-rate="0.92" class="tap-btn px-2.5 py-1 rounded-lg bg-white text-brand-dark font-bold border border-ok/30">🔊 Dinle</button>
+                </div>
+                <button type="button" id="btnNextBuilder" class="tap-btn w-full h-11 rounded-xl bg-brand text-white text-xs font-bold">
+                  Sonraki Cümle →
+                </button>
+              ` : `
+                ${exerciseState.builderChecked === 'wrong' ? `
+                  <p class="text-xs font-semibold text-err mb-2">Sıra tam olmadı — üstteki kelimelere dokunup çıkarabilir veya ipucu alabilirsin!</p>
+                ` : ''}
+                <div class="flex gap-2">
+                  <button type="button" id="btnClearBuilder" class="tap-btn h-11 px-3 rounded-xl border border-line bg-canvas text-xs font-semibold text-muted">Temizle</button>
+                  <button type="button" id="btnHintBuilder" class="tap-btn h-11 px-3 rounded-xl border border-accent/40 bg-accent-soft text-xs font-bold text-accent-text">💡 İpucu</button>
+                  <button type="button" id="btnCheckBuilder" class="tap-btn flex-1 h-11 rounded-xl bg-ink text-white text-xs font-bold">Kontrol Et</button>
+                </div>
+              `}
+            `}
+          </section>
+          ` : ''}
+
+          ${gIdx === 3 ? `
+          <!-- GAME 4: HIZLI DURUM SEÇİMİ -->
+          <section class="bg-surface rounded-2xl border border-line p-4">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-bold text-ink">4. Gerçek Durum: Ne Dersin?</h3>
+              <span class="text-xs font-semibold ${scenariosDone ? 'text-ok' : 'text-muted'}">
+                ${Math.min(exerciseState.scenarioIndex, scenarios.length)}/${scenarios.length}
+              </span>
+            </div>
+
+            ${scenariosDone ? `
+              <div class="p-3.5 rounded-xl bg-ok-soft text-ok text-sm font-semibold flex items-center justify-between">
+                <span>✓ Tüm durumları doğru çözdün!</span>
+                <button type="button" id="btnResetScenario" class="tap-btn text-xs underline font-bold">Tekrar</button>
+              </div>
+            ` : `
+              <p class="text-sm font-semibold text-ink leading-snug mb-3">${escapeHtml(sItem.question)}</p>
+              <div class="space-y-2">
+                ${getScenarioOptions(unit, sIdx).map((opt, idx) => {
+                  const ans = exerciseState.scenarioAnswered;
+                  let cls = 'bg-canvas border-line text-ink hover:border-brand';
+                  if (ans) {
+                    if (opt.isCorrect) cls = 'bg-ok-soft border-ok text-ok';
+                    else if (ans.idx === idx && !opt.isCorrect) cls = 'bg-err-soft border-err text-err';
+                    else cls = 'bg-canvas border-line text-muted opacity-60';
+                  }
+                  return `
+                    <button
+                      type="button"
+                      data-scenario-opt="${idx}"
+                      ${ans ? 'disabled' : ''}
+                      class="tap-btn w-full p-3 rounded-xl border text-left text-xs font-semibold leading-snug ${cls}"
+                    >
+                      ${escapeHtml(opt.text)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              ${exerciseState.scenarioAnswered ? `
+                <div class="mt-3 p-3 rounded-xl text-xs font-semibold ${exerciseState.scenarioAnswered.isCorrect ? 'bg-ok-soft text-ok' : 'bg-err-soft text-err'}">
+                  ${escapeHtml(exerciseState.scenarioAnswered.feedback)}
+                </div>
+                <button type="button" id="btnNextScenario" class="tap-btn mt-2.5 w-full h-11 rounded-xl bg-brand text-white text-xs font-bold">
+                  ${exerciseState.scenarioAnswered.isCorrect ? 'Devam Et →' : 'Tekrar Dene'}
+                </button>
+              ` : ''}
+            `}
+          </section>
+          ` : ''}
+
+          <!-- Smart Completion Gate -->
+          <div class="space-y-2">
+            <button
+              type="button"
+              id="btnPracticeNext"
+              ${allGamesDone ? '' : 'disabled'}
+              class="tap-btn w-full h-12 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 ${
+                allGamesDone
+                  ? 'bg-brand hover:bg-brand-dark text-white'
+                  : 'bg-line text-muted cursor-not-allowed'
+              }"
+            >
+              <span>${allGamesDone ? 'Hepsi Tamam! Diyaloğa Geç →' : `Önce 4 Oyunu Bitir (${gamesCompletedCount}/4)`}</span>
+            </button>
+            ${!allGamesDone ? `
+              <div class="text-center">
+                <button type="button" id="btnSkipPractice" class="tap-btn text-xs font-semibold text-muted underline py-1">
+                  Şimdilik atla, diyaloğa geç →
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStageDialogue(unit) {
+      const dlg = unit.dialogue;
+      const stepIdx = exerciseState.dialogueStep;
+      const currentStep = dlg.steps[stepIdx];
+
+      return `
+        <section class="bg-surface rounded-2xl border border-line p-4 space-y-4">
+          <div class="flex items-center gap-3 pb-3 border-b border-line">
+            <div class="w-11 h-11 rounded-full bg-brand-soft flex items-center justify-center text-2xl shrink-0" aria-hidden="true">
+              ${dlg.avatar}
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] font-bold uppercase text-brand-dark">Gerçek Hayat Diyaloğu</p>
+              <h2 class="text-sm font-bold text-ink truncate">${escapeHtml(dlg.title)}</h2>
+              <p class="text-xs text-muted">${escapeHtml(dlg.setting)}</p>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${exerciseState.dialogueHistory.map((msg) => `
+              <div class="flex ${msg.from === 'user' ? 'justify-end' : 'justify-start'}">
+                <div class="max-w-[88%] rounded-2xl px-3.5 py-2.5 ${
+                  msg.from === 'user'
+                    ? 'bg-brand text-white rounded-br-sm'
+                    : 'bg-canvas border border-line text-ink rounded-bl-sm'
+                }">
+                  <p class="text-sm font-semibold leading-snug">${escapeHtml(msg.en)}</p>
+                  ${state.showPhonetic && msg.ph ? `<p class="text-[11px] mt-0.5 ${msg.from === 'user' ? 'text-white/80' : 'text-brand-dark'}">${escapeHtml(msg.ph)}</p>` : ''}
+                  <p class="text-xs mt-1 ${msg.from === 'user' ? 'text-white/90' : 'text-muted'}">${escapeHtml(msg.tr)}</p>
+                  <button
+                    type="button"
+                    data-speak="${escapeHtml(msg.en)}"
+                    data-rate="0.9"
+                    class="tap-btn mt-1.5 text-[11px] font-bold inline-flex items-center gap-1 ${msg.from === 'user' ? 'text-white/95 underline' : 'text-brand-dark'}"
+                  >
+                    🔊 Dinle
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+
+            ${!exerciseState.dialogueDone && currentStep ? `
+              <div class="flex justify-start fade-up">
+                <div class="max-w-[90%] rounded-2xl rounded-bl-sm px-3.5 py-3 bg-canvas border border-brand-border text-ink">
+                  <p class="text-[11px] font-bold text-brand-dark mb-0.5">${escapeHtml(dlg.partnerName)}</p>
+                  <p class="text-sm font-bold leading-snug">${escapeHtml(currentStep.partnerDisplay)}</p>
+                  ${state.showPhonetic ? `<p class="text-[11px] text-brand-dark font-medium mt-0.5">${escapeHtml(currentStep.partnerPh)}</p>` : ''}
+                  <p class="text-xs text-muted mt-1">${escapeHtml(currentStep.partnerTr)}</p>
+                  <div class="mt-2 flex items-center gap-2">
+                    <button
+                      type="button"
+                      data-speak="${escapeHtml(currentStep.partnerDisplay)}"
+                      data-rate="${currentStep.partnerRate || 0.92}"
+                      class="tap-btn px-2.5 py-1 rounded-lg bg-brand-soft text-brand-dark text-[11px] font-bold"
+                    >🔊 Dinle</button>
+                    <button
+                      type="button"
+                      data-speak="${escapeHtml(currentStep.partnerDisplay)}"
+                      data-rate="0.68"
+                      class="tap-btn px-2.5 py-1 rounded-lg bg-surface border border-line text-ink text-[11px] font-semibold"
+                    >🐢 Yavaş</button>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          ${exerciseState.dialogueHint ? `
+            <div class="p-3 rounded-xl bg-err-soft text-err text-xs font-semibold">
+              İpucu: ${escapeHtml(exerciseState.dialogueHint)}
+            </div>
+          ` : ''}
+
+          ${exerciseState.dialogueDone ? `
+            <div class="p-4 rounded-xl bg-ok-soft border border-ok/30 text-center space-y-2.5">
+              <p class="text-base font-bold text-ok">🎉 Diyalog Tamamlandı!</p>
+              <p class="text-xs text-ok/90">Ünite ${unit.number} artık cebinde. İstersen tekrar oyna veya sonraki üniteye geç.</p>
+              <div class="flex gap-2 pt-1">
+                <button type="button" id="btnReplayDialogue" class="tap-btn flex-1 h-11 rounded-xl bg-white border border-ok/30 text-ok text-xs font-bold">Tekrar Oyna</button>
+                <button type="button" id="btnFinishUnit" class="tap-btn flex-1 h-11 rounded-xl bg-brand text-white text-xs font-bold">
+                  ${unit.number < CURRICULUM.length ? `Ünite ${unit.number + 1}'e Geç →` : 'Derslere Dön'}
+                </button>
+              </div>
+            </div>
+          ` : `
+            <div class="pt-2 border-t border-line space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-xs font-bold text-muted">Önce İngilizceyi oku, cevabını seç:</p>
+                <button
+                  type="button"
+                  id="btnToggleDialogueTr"
+                  class="tap-btn text-[11px] font-bold text-brand-dark px-2 py-1 rounded-md bg-brand-soft"
+                >
+                  ${exerciseState.dialogueShowTr ? '🙈 Türkçeyi Gizle' : '👁️ Türkçeyi Göster'}
+                </button>
+              </div>
+              ${getDialogueChoices(unit, stepIdx).map((ch, idx) => `
+                <button
+                  type="button"
+                  data-dialogue-choice="${idx}"
+                  class="tap-btn w-full p-3.5 rounded-xl border border-line bg-surface hover:border-brand text-left"
+                >
+                  <p class="text-sm font-bold text-ink">${escapeHtml(ch.en)}</p>
+                  ${state.showPhonetic ? `<p class="text-[11px] text-brand-dark font-medium mt-0.5">${escapeHtml(ch.ph)}</p>` : ''}
+                  ${exerciseState.dialogueShowTr ? `<p class="text-xs text-muted mt-1 pt-1 border-t border-line">${escapeHtml(ch.tr)}</p>` : ''}
+                </button>
+              `).join('')}
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function bindUnitEvents(unit) {
+      document.getElementById('btnBackToRoadmap')?.addEventListener('click', () => {
+        state.activeUnitId = null;
+        saveState();
+        renderApp();
+      });
+
+      document.querySelectorAll('[data-switch-stage]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeStage = btn.dataset.switchStage;
+          resetExerciseState();
+          saveState();
+          renderApp();
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        });
+      });
+
+      document.querySelectorAll('[data-speak]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const rate = parseFloat(btn.dataset.rate || '0.95');
+          speakEnglish(btn.dataset.speak, rate, btn);
+        });
+      });
+
+      document.querySelectorAll('[data-bookmark-word]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          toggleHardWord(btn.dataset.bookmarkWord, false);
+          renderApp();
+        });
+      });
+
+      // Stage 1
+      document.getElementById('btnLogicNext')?.addEventListener('click', () => {
+        markStageComplete(unit.id, 'logic');
+        state.activeStage = 'words';
+        resetExerciseState();
+        saveState();
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+
+      // Stage 2 (Flashcard + List)
+      document.querySelectorAll('[data-word-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.wordViewMode = btn.dataset.wordMode;
+          saveState();
+          renderApp();
+        });
+      });
+
+      document.getElementById('btnPrevWordCard')?.addEventListener('click', () => {
+        if (exerciseState.wordCardIndex > 0) {
+          exerciseState.wordCardIndex -= 1;
+          renderApp();
+        }
+      });
+
+      document.getElementById('btnNextWordCard')?.addEventListener('click', () => {
+        if (exerciseState.wordCardIndex < unit.words.length - 1) {
+          exerciseState.wordCardIndex += 1;
+          renderApp();
+        }
+      });
+
+      document.getElementById('btnWordsNext')?.addEventListener('click', () => {
+        markStageComplete(unit.id, 'words');
+        state.activeStage = 'practice';
+        resetExerciseState();
+        saveState();
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+
+      // Stage 3 — Game 1: Matching (2 rounds = 10 words)
+      document.querySelectorAll('[data-match-en]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          exerciseState.matchSelectedEn = btn.dataset.matchEn;
+          const w = WORD_MAP[btn.dataset.matchEn];
+          if (w && state.soundEnabled) speakEnglish(w.en, 0.95, btn);
+          checkMatchPair();
+        });
+      });
+
+      document.querySelectorAll('[data-match-tr]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          exerciseState.matchSelectedTr = btn.dataset.matchTr;
+          checkMatchPair();
+        });
+      });
+
+      function checkMatchPair() {
+        if (exerciseState.matchSelectedEn && exerciseState.matchSelectedTr) {
+          if (exerciseState.matchSelectedEn === exerciseState.matchSelectedTr) {
+            exerciseState.matchMatchedIds.push(exerciseState.matchSelectedEn);
+            exerciseState.matchSelectedEn = null;
+            exerciseState.matchSelectedTr = null;
+            exerciseState.matchWrongHint = null;
+            recordActivity(5);
+
+            // Check if current 5-word round finished
+            if (exerciseState.matchMatchedIds.length === 5) {
+              if (exerciseState.matchRound === 0) {
+                exerciseState.matchRound = 1;
+                exerciseState.matchMatchedIds = [];
+                showToast('1. Tur bitti! Şimdi kalan 5 kelime 🎯');
+              } else {
+                exerciseState.matchAllDone = true;
+                showToast('10/10 kelime eşleşti! Harika 🔥');
+              }
+            }
+            renderApp();
+          } else {
+            const enWord = WORD_MAP[exerciseState.matchSelectedEn];
+            addHardWordSilent(exerciseState.matchSelectedEn);
+            exerciseState.matchWrongHint = enWord
+              ? `Olmadı — İpucu: "${enWord.en}" = "${enWord.tr}" (Tekrar kutusuna eklendi)`
+              : 'Yanlış eşleşme, tekrar dene!';
+            exerciseState.matchSelectedEn = null;
+            exerciseState.matchSelectedTr = null;
+            renderApp();
+          }
+        } else {
+          renderApp();
+        }
+      }
+
+      document.getElementById('btnResetMatch')?.addEventListener('click', () => {
+        exerciseState.matchRound = 0;
+        exerciseState.matchMatchedIds = [];
+        exerciseState.matchSelectedEn = null;
+        exerciseState.matchSelectedTr = null;
+        exerciseState.matchWrongHint = null;
+        exerciseState.matchAllDone = false;
+        renderApp();
+      });
+
+      // Stage 3 — Game 2: Listening Quiz
+      document.getElementById('btnRevealListen')?.addEventListener('click', () => {
+        exerciseState.listenRevealedText = true;
+        renderApp();
+      });
+
+      document.querySelectorAll('[data-listen-opt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const items = ensureListeningQuestions(unit);
+          const current = items[exerciseState.listenIndex];
+          const pickedId = btn.dataset.listenOpt;
+          const isCorrect = pickedId === current.word.id;
+          exerciseState.listenAnswered = { pickedId, isCorrect };
+          if (isCorrect) {
+            recordActivity(10);
+          } else {
+            addHardWordSilent(current.word.id);
+          }
+          renderApp();
+        });
+      });
+
+      document.getElementById('btnNextListen')?.addEventListener('click', () => {
+        if (exerciseState.listenAnswered && exerciseState.listenAnswered.isCorrect) {
+          exerciseState.listenIndex += 1;
+        }
+        exerciseState.listenAnswered = null;
+        exerciseState.listenRevealedText = false;
+        renderApp();
+      });
+
+      document.getElementById('btnResetListen')?.addEventListener('click', () => {
+        exerciseState.listenIndex = 0;
+        exerciseState.listenAnswered = null;
+        exerciseState.listenRevealedText = false;
+        renderApp();
+      });
+
+      // Stage 3 — Game 3: Sentence Builder + Hint
+      document.querySelectorAll('[data-pick-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.pickIdx, 10);
+          if (!exerciseState.builderPicked.includes(idx)) {
+            exerciseState.builderPicked.push(idx);
+            exerciseState.builderChecked = null;
+            renderApp();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-unpick-pos]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pos = parseInt(btn.dataset.unpickPos, 10);
+          exerciseState.builderPicked.splice(pos, 1);
+          exerciseState.builderChecked = null;
+          renderApp();
+        });
+      });
+
+      document.getElementById('btnClearBuilder')?.addEventListener('click', () => {
+        exerciseState.builderPicked = [];
+        exerciseState.builderChecked = null;
+        renderApp();
+      });
+
+      document.getElementById('btnHintBuilder')?.addEventListener('click', () => {
+        const bItem = unit.sentenceBuilders[exerciseState.builderIndex];
+        if (exerciseState.builderWrongCount >= 2) {
+          exerciseState.builderHintText = `Doğru sıra: ${bItem.answer.join(' ')}`;
+        } else {
+          const nextPos = exerciseState.builderPicked.length;
+          const hintWord = bItem.answer[Math.min(nextPos, bItem.answer.length - 1)];
+          exerciseState.builderHintText = `${nextPos + 1}. sıraya "${hintWord}" gelmeli (tam sıra için tekrar bas).`;
+          exerciseState.builderWrongCount += 1;
+        }
+        renderApp();
+      });
+
+      document.getElementById('btnCheckBuilder')?.addEventListener('click', () => {
+        const bItem = unit.sentenceBuilders[exerciseState.builderIndex];
+        const built = exerciseState.builderPicked.map((i) => bItem.pool[i]);
+        const isCorrect = built.length === bItem.answer.length && built.every((w, i) => w === bItem.answer[i]);
+        if (isCorrect) {
+          exerciseState.builderChecked = 'correct';
+          exerciseState.builderHintText = null;
+          exerciseState.builderWrongCount = 0;
+          recordActivity(10);
+          if (state.soundEnabled) speakEnglish(bItem.spoken, 0.92);
+        } else {
+          exerciseState.builderChecked = 'wrong';
+          exerciseState.builderWrongCount += 1;
+          addHardWordSilent(bItem.wordRef);
+          if (exerciseState.builderWrongCount >= 2) {
+            exerciseState.builderHintText = `Doğru sıra: ${bItem.answer.join(' ')}`;
+          }
+        }
+        renderApp();
+      });
+
+      document.getElementById('btnNextBuilder')?.addEventListener('click', () => {
+        exerciseState.builderIndex += 1;
+        exerciseState.builderPicked = [];
+        exerciseState.builderChecked = null;
+        exerciseState.builderWrongCount = 0;
+        exerciseState.builderHintText = null;
+        renderApp();
+      });
+
+      document.getElementById('btnResetBuilder')?.addEventListener('click', () => {
+        exerciseState.builderIndex = 0;
+        exerciseState.builderPicked = [];
+        exerciseState.builderChecked = null;
+        exerciseState.builderWrongCount = 0;
+        exerciseState.builderHintText = null;
+        renderApp();
+      });
+
+      // Stage 3 — Focused Game Switcher
+      document.querySelectorAll('[data-select-game]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          exerciseState.activeGame = parseInt(btn.dataset.selectGame, 10);
+          renderApp();
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        });
+      });
+
+      // Stage 3 — Game 4: Scenarios
+      document.querySelectorAll('[data-scenario-opt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.scenarioOpt, 10);
+          const sItem = unit.scenarios[exerciseState.scenarioIndex];
+          const opt = getScenarioOptions(unit, exerciseState.scenarioIndex)[idx];
+          exerciseState.scenarioAnswered = { idx, isCorrect: opt.isCorrect, feedback: opt.feedback };
+          if (opt.isCorrect) {
+            recordActivity(10);
+            if (state.soundEnabled) speakEnglish(opt.text, 0.92);
+          } else {
+            addHardWordSilent(sItem.wordRef);
+          }
+          renderApp();
+        });
+      });
+
+      document.getElementById('btnNextScenario')?.addEventListener('click', () => {
+        if (exerciseState.scenarioAnswered && exerciseState.scenarioAnswered.isCorrect) {
+          exerciseState.scenarioIndex += 1;
+        }
+        exerciseState.scenarioAnswered = null;
+        renderApp();
+      });
+
+      document.getElementById('btnResetScenario')?.addEventListener('click', () => {
+        exerciseState.scenarioIndex = 0;
+        exerciseState.scenarioAnswered = null;
+        renderApp();
+      });
+
+      document.getElementById('btnPracticeNext')?.addEventListener('click', () => {
+        markStageComplete(unit.id, 'practice');
+        state.activeStage = 'dialogue';
+        resetExerciseState();
+        saveState();
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+
+      document.getElementById('btnSkipPractice')?.addEventListener('click', () => {
+        state.activeStage = 'dialogue';
+        resetExerciseState();
+        saveState();
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+
+      // Stage 4: Dialogue
+      document.getElementById('btnToggleDialogueTr')?.addEventListener('click', () => {
+        exerciseState.dialogueShowTr = !exerciseState.dialogueShowTr;
+        renderApp();
+      });
+
+      document.querySelectorAll('[data-dialogue-choice]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.dialogueChoice, 10);
+          const step = unit.dialogue.steps[exerciseState.dialogueStep];
+          const choice = getDialogueChoices(unit, exerciseState.dialogueStep)[idx];
+          if (choice.isCorrect) {
+            exerciseState.dialogueHint = null;
+            exerciseState.dialogueShowTr = false;
+            exerciseState.dialogueHistory.push({
+              from: 'partner',
+              en: step.partnerDisplay,
+              ph: step.partnerPh,
+              tr: step.partnerTr
+            });
+            exerciseState.dialogueHistory.push({
+              from: 'user',
+              en: choice.en,
+              ph: choice.ph,
+              tr: choice.tr
+            });
+            if (state.soundEnabled) speakEnglish(choice.en, 0.92);
+            exerciseState.dialogueStep += 1;
+            if (exerciseState.dialogueStep >= unit.dialogue.steps.length) {
+              exerciseState.dialogueDone = true;
+              markStageComplete(unit.id, 'dialogue');
+            } else {
+              recordActivity(10);
+            }
+          } else {
+            exerciseState.dialogueHint = choice.hint || 'Başka cevabı dene!';
+          }
+          renderApp();
+        });
+      });
+
+      document.getElementById('btnReplayDialogue')?.addEventListener('click', () => {
+        resetExerciseState();
+        renderApp();
+      });
+
+      document.getElementById('btnFinishUnit')?.addEventListener('click', () => {
+        const nextUnit = CURRICULUM.find((u) => u.number === unit.number + 1);
+        if (nextUnit) {
+          openUnit(nextUnit.id, 'logic');
+        } else {
+          state.activeUnitId = null;
+          state.activeTab = 'roadmap';
+          saveState();
+          renderApp();
+        }
+      });
+    }
+
+    /* ---------- VIEW 3: 30 GÜNLÜK ÇALIŞMA PROGRAMI ---------- */
+    function renderPlanView() {
+      const doneCount = STUDY_PLAN.filter((d) => state.completedDays[d.day]).length;
+      const pct = Math.round((doneCount / STUDY_PLAN.length) * 100);
+      const nextDay = STUDY_PLAN.find((d) => !state.completedDays[d.day]) || STUDY_PLAN[STUDY_PLAN.length - 1];
+
+      const filtered = STUDY_PLAN.filter((d) => {
+        if (state.planFilter === 'todo') return !state.completedDays[d.day];
+        if (state.planFilter === 'done') return !!state.completedDays[d.day];
+        return true;
+      });
+
+      const weekTitles = {
+        1: '1. Hafta — Hayatta Kalma & İlk Cümleler',
+        2: '2. Hafta — Dükkan, Telefon & Motorla Yol',
+        3: '3. Hafta — Günlük Hayat & Yurtdışı',
+        4: '4. Hafta — İpucu Kapalı Refleks & Final'
+      };
+
+      return `
+        <div class="space-y-4 fade-up">
+          <section class="bg-surface rounded-2xl border border-line p-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold uppercase text-brand-dark">30 Günlük Yol Planı</p>
+                <h2 class="text-lg font-bold text-ink mt-0.5">Günde 10–15 Dakika Yeter</h2>
+              </div>
+              <div class="text-right">
+                <p class="text-xl font-bold text-brand-dark">${doneCount}/30</p>
+                <p class="text-[11px] text-muted">gün bitti</p>
+              </div>
+            </div>
+
+            <div class="w-full h-2.5 bg-canvas rounded-full overflow-hidden mt-3">
+              <div class="h-full bg-brand rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+
+            <div class="mt-3 p-3 rounded-xl bg-brand-soft/70 border border-brand-border/60 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-[11px] font-bold text-brand-dark">SIRADAKİ GÖREV • GÜN ${nextDay.day}</p>
+                <p class="text-xs font-bold text-ink truncate">${escapeHtml(nextDay.title)}</p>
+              </div>
+              <button
+                type="button"
+                data-launch-day="${nextDay.day}"
+                class="tap-btn px-3.5 h-9 rounded-lg bg-brand text-white text-xs font-bold shrink-0"
+              >Başla →</button>
+            </div>
+          </section>
+
+          <div class="flex gap-2">
+            ${[
+              { id: 'all', label: 'Tümü (30)' },
+              { id: 'todo', label: `Kalanlar (${30 - doneCount})` },
+              { id: 'done', label: `Bitenler (${doneCount})` }
+            ].map((f) => `
+              <button
+                type="button"
+                data-plan-filter="${f.id}"
+                class="tap-btn flex-1 py-2 rounded-xl text-xs font-bold border ${
+                  state.planFilter === f.id
+                    ? 'bg-ink text-white border-ink'
+                    : 'bg-surface text-muted border-line'
+                }"
+              >${f.label}</button>
+            `).join('')}
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="bg-surface rounded-2xl border border-line p-6 text-center">
+              <p class="text-sm font-bold text-ink">Bu filtrede gün kalmadı!</p>
+              <p class="text-xs text-muted mt-1">Tüm 30 günü görmek için "Tümü" sekmesine geçebilirsin.</p>
+            </div>
+          ` : [1, 2, 3, 4].map((wNum) => {
+            const daysInWeek = filtered.filter((d) => d.week === wNum);
+            if (!daysInWeek.length) return '';
+            return `
+              <section class="space-y-2.5">
+                <h3 class="text-xs font-bold uppercase tracking-wide text-muted px-1">${weekTitles[wNum]}</h3>
+                ${daysInWeek.map((d) => {
+                  const done = !!state.completedDays[d.day];
+                  const isNext = d.day === nextDay.day && !done;
+                  return `
+                    <article class="bg-surface rounded-2xl border ${done ? 'border-ok/40' : isNext ? 'border-brand' : 'border-line'} p-3.5">
+                      <div class="flex items-start gap-3">
+                        <button
+                          type="button"
+                          data-toggle-day="${d.day}"
+                          aria-label="Gün ${d.day} tamamlandı olarak işaretle"
+                          class="tap-btn mt-0.5 w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-bold shrink-0 ${
+                            done
+                              ? 'bg-ok border-ok text-white'
+                              : 'bg-canvas border-line text-muted'
+                          }"
+                        >
+                          ${done ? '✓' : d.day}
+                        </button>
+                        <div class="flex-1 min-w-0">
+                          <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-bold ${done ? 'text-ok' : 'text-brand-dark'}">GÜN ${d.day} • ${d.duration}</span>
+                            <button
+                              type="button"
+                              data-launch-day="${d.day}"
+                              class="tap-btn text-xs font-bold text-brand-dark hover:underline"
+                            >Aç →</button>
+                          </div>
+                          <h4 class="text-sm font-bold text-ink leading-snug mt-0.5 ${done ? 'line-through opacity-70' : ''}">${escapeHtml(d.title)}</h4>
+                          <ul class="mt-1.5 space-y-1">
+                            ${d.tasks.map((t) => `<li class="text-xs text-muted flex items-start gap-1.5"><span class="text-brand-dark">•</span><span>${escapeHtml(t)}</span></li>`).join('')}
+                          </ul>
+                        </div>
+                      </div>
+                    </article>
+                  `;
+                }).join('')}
+              </section>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function bindPlanEvents() {
+      document.querySelectorAll('[data-plan-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.planFilter = btn.dataset.planFilter;
+          saveState();
+          renderApp();
+        });
+      });
+
+      document.querySelectorAll('[data-toggle-day]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const day = parseInt(btn.dataset.toggleDay, 10);
+          if (state.completedDays[day]) {
+            delete state.completedDays[day];
+            showToast(`Gün ${day} işareti kaldırıldı`);
+          } else {
+            state.completedDays[day] = true;
+            recordActivity(15);
+            showToast(`Gün ${day} tamamlandı! +15 XP 🔥`);
+          }
+          saveState();
+          renderApp();
+        });
+      });
+
+      document.querySelectorAll('[data-launch-day]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const dayNum = parseInt(btn.dataset.launchDay, 10);
+          const item = STUDY_PLAN.find((d) => d.day === dayNum);
+          if (!item) return;
+          if (item.stage === 'review_tab') {
+            state.activeTab = 'review';
+            state.activeUnitId = null;
+            saveState();
+            renderApp();
+          } else if (item.stage === 'dict_tab') {
+            state.activeTab = 'dictionary';
+            state.activeUnitId = null;
+            saveState();
+            renderApp();
+          } else {
+            openUnit(item.unitId, item.stage);
+          }
+        });
+      });
+    }
+
+    /* ---------- VIEW 4: ZORLANDIKLARIM (TEKRAR KUTUSU + HIZLI TEST) ---------- */
+    function renderReviewView() {
+      const hardItems = state.hardWords.map((id) => WORD_MAP[id]).filter(Boolean);
+
+      if (exerciseState.reviewQuiz) {
+        return renderReviewQuizView(exerciseState.reviewQuiz);
+      }
+
+      if (hardItems.length === 0) {
+        return `
+          <section class="bg-surface rounded-2xl border border-line p-6 text-center space-y-3 fade-up">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-soft flex items-center justify-center text-3xl" aria-hidden="true">🎯</div>
+            <h2 class="text-base font-bold text-ink">Zorlandıklarım Kutusu Tertemiz!</h2>
+            <p class="text-xs text-muted leading-relaxed">
+              Oyunlarda yanlış yaptığın veya yıldızladığın (☆) kelimeler otomatik buraya düşer. Böylece sadece takıldığın yerlere odaklanırsın.
+            </p>
+            <button
+              type="button"
+              id="btnStartRandomQuiz"
+              class="tap-btn w-full h-11 rounded-xl bg-brand text-white text-xs font-bold"
+            >
+              Rastgele 5 Kelimeyle Hızlı Test Yap
+            </button>
+          </section>
+        `;
+      }
+
+      return `
+        <div class="space-y-4 fade-up">
+          <section class="bg-surface rounded-2xl border border-line p-4 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase text-brand-dark">Kişisel Tekrar Kutun</p>
+              <h2 class="text-base font-bold text-ink">${hardItems.length} kelime seni bekliyor</h2>
+            </div>
+            <button
+              type="button"
+              id="btnStartHardQuiz"
+              class="tap-btn px-4 h-10 rounded-xl bg-brand text-white text-xs font-bold shrink-0"
+            >Hızlı Test ▶</button>
+          </section>
+
+          <div class="space-y-3">
+            ${hardItems.map((w) => renderWordCardHtml(w)).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function startQuickQuiz(sourceWords) {
+      const shuffled = [...sourceWords].sort(() => Math.random() - 0.5).slice(0, Math.min(5, sourceWords.length));
+      const items = shuffled.map((w) => {
+        const distractors = ALL_WORDS
+          .filter((x) => x.id !== w.id)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 2);
+        const options = [w, ...distractors].sort(() => Math.random() - 0.5);
+        return { word: w, options };
+      });
+      exerciseState.reviewQuiz = { items, index: 0, answered: null, score: 0 };
+      renderApp();
+    }
+
+    function renderReviewQuizView(quiz) {
+      if (quiz.index >= quiz.items.length) {
+        return `
+          <section class="bg-surface rounded-2xl border border-line p-6 text-center space-y-3 fade-up">
+            <div class="text-4xl" aria-hidden="true">🏆</div>
+            <h2 class="text-lg font-bold text-ink">Test Bitti! ${quiz.score}/${quiz.items.length} Doğru</h2>
+            <p class="text-xs text-muted">Doğru bildiğin kelimeler artık daha sağlam oturdu.</p>
+            <button type="button" id="btnExitReviewQuiz" class="tap-btn w-full h-11 rounded-xl bg-brand text-white text-xs font-bold">
+              Tekrar Kutusuna Dön
+            </button>
+          </section>
+        `;
+      }
+
+      const current = quiz.items[quiz.index];
+      const w = current.word;
+
+      return `
+        <section class="bg-surface rounded-2xl border border-line p-4 space-y-4 fade-up">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-brand-dark">Hızlı Tekrar Testi</span>
+            <span class="text-xs font-semibold text-muted">${quiz.index + 1}/${quiz.items.length}</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-canvas border border-line text-center">
+            <p class="text-xl font-bold text-ink">${escapeHtml(w.en)}</p>
+            ${state.showPhonetic ? `<p class="text-xs font-semibold text-brand-dark mt-1">${escapeHtml(w.ph)}</p>` : ''}
+            <button
+              type="button"
+              data-speak="${escapeHtml(w.en)}"
+              data-rate="0.92"
+              class="tap-btn mt-2.5 px-3.5 py-1.5 rounded-lg bg-brand-soft text-brand-dark text-xs font-bold"
+            >🔊 Dinle</button>
+          </div>
+
+          <div class="space-y-2">
+            ${current.options.map((opt) => {
+              const ans = quiz.answered;
+              let cls = 'bg-surface border-line text-ink hover:border-brand';
+              if (ans) {
+                if (opt.id === w.id) cls = 'bg-ok-soft border-ok text-ok';
+                else if (ans.pickedId === opt.id) cls = 'bg-err-soft border-err text-err';
+                else cls = 'bg-canvas border-line text-muted opacity-60';
+              }
+              return `
+                <button
+                  type="button"
+                  data-rquiz-opt="${opt.id}"
+                  ${ans ? 'disabled' : ''}
+                  class="tap-btn w-full p-3.5 rounded-xl border text-left text-sm font-semibold ${cls}"
+                >${escapeHtml(opt.tr)}</button>
+              `;
+            }).join('')}
+          </div>
+
+          ${quiz.answered ? `
+            <div class="flex gap-2">
+              ${quiz.answered.isCorrect && state.hardWords.includes(w.id) ? `
+                <button type="button" id="btnRemoveAfterCorrect" data-word-id="${w.id}" class="tap-btn h-11 px-3 rounded-xl bg-ok-soft text-ok text-xs font-bold">
+                  ✓ Öğrendim, Çıkar
+                </button>
+              ` : ''}
+              <button type="button" id="btnNextReviewQuiz" class="tap-btn flex-1 h-11 rounded-xl bg-brand text-white text-xs font-bold">
+                Sonraki →
+              </button>
+            </div>
+          ` : `
+            <button type="button" id="btnExitReviewQuiz" class="tap-btn w-full h-10 rounded-xl text-xs font-semibold text-muted">
+              Testten Çık
+            </button>
+          `}
+        </section>
+      `;
+    }
+
+    function bindReviewEvents() {
+      document.getElementById('btnStartRandomQuiz')?.addEventListener('click', () => {
+        startQuickQuiz(ALL_WORDS);
+      });
+
+      document.getElementById('btnStartHardQuiz')?.addEventListener('click', () => {
+        const items = state.hardWords.map((id) => WORD_MAP[id]).filter(Boolean);
+        startQuickQuiz(items);
+      });
+
+      document.getElementById('btnExitReviewQuiz')?.addEventListener('click', () => {
+        exerciseState.reviewQuiz = null;
+        renderApp();
+      });
+
+      document.querySelectorAll('[data-rquiz-opt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const quiz = exerciseState.reviewQuiz;
+          const current = quiz.items[quiz.index];
+          const pickedId = btn.dataset.rquizOpt;
+          const isCorrect = pickedId === current.word.id;
+          quiz.answered = { pickedId, isCorrect };
+          if (isCorrect) {
+            quiz.score += 1;
+            recordActivity(10);
+          }
+          renderApp();
+        });
+      });
+
+      document.getElementById('btnRemoveAfterCorrect')?.addEventListener('click', (e) => {
+        toggleHardWord(e.currentTarget.dataset.wordId, false);
+        exerciseState.reviewQuiz.index += 1;
+        exerciseState.reviewQuiz.answered = null;
+        renderApp();
+      });
+
+      document.getElementById('btnNextReviewQuiz')?.addEventListener('click', () => {
+        exerciseState.reviewQuiz.index += 1;
+        exerciseState.reviewQuiz.answered = null;
+        renderApp();
+      });
+
+      document.querySelectorAll('[data-speak]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          speakEnglish(btn.dataset.speak, parseFloat(btn.dataset.rate || '0.95'), btn);
+        });
+      });
+
+      document.querySelectorAll('[data-bookmark-word]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          toggleHardWord(btn.dataset.bookmarkWord, false);
+          renderApp();
+        });
+      });
+    }
+
+    /* ---------- VIEW 5: CEP SÖZLÜK ---------- */
+    function renderDictionaryView() {
+      const q = (state.dictSearch || '').trim().toLowerCase();
+      const filtered = ALL_WORDS.filter((w) => {
+        if (state.dictUnitFilter !== 'all' && w.unitId !== state.dictUnitFilter) return false;
+        if (!q) return true;
+        return w.en.toLowerCase().includes(q) || w.tr.toLowerCase().includes(q) || w.ph.toLowerCase().includes(q);
+      });
+
+      return `
+        <div class="space-y-3.5 fade-up">
+          <div class="bg-surface rounded-2xl border border-line p-3.5 space-y-2.5">
+            <label for="dictSearchInput" class="sr-only">Kelime veya kalıp ara</label>
+            <input
+              id="dictSearchInput"
+              type="search"
+              value="${escapeHtml(state.dictSearch)}"
+              placeholder="Kelime ara (örn: kahve, phone, kask...)"
+              class="w-full h-11 px-3.5 rounded-xl bg-canvas border border-line text-sm text-ink focus:outline-none focus:border-brand"
+            />
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              <button type="button" data-dict-unit="all" class="tap-btn px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 border ${state.dictUnitFilter === 'all' ? 'bg-ink text-white border-ink' : 'bg-canvas text-muted border-line'}">Tümü (60)</button>
+              ${CURRICULUM.map((u) => `
+                <button type="button" data-dict-unit="${u.id}" class="tap-btn px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 border ${state.dictUnitFilter === u.id ? 'bg-brand text-white border-brand' : 'bg-canvas text-muted border-line'}">Ünite ${u.number}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <p class="text-xs text-muted px-1">${filtered.length} kelime gösteriliyor</p>
+
+          ${filtered.length === 0 ? `
+            <div class="bg-surface rounded-2xl border border-line p-6 text-center">
+              <p class="text-sm font-bold text-ink">Sonuç bulunamadı</p>
+              <p class="text-xs text-muted mt-1">Farklı bir Türkçe veya İngilizce kelime deneyebilirsin.</p>
+            </div>
+          ` : `
+            <div class="space-y-3">
+              ${filtered.map((w) => renderWordCardHtml(w)).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function bindDictionaryEvents() {
+      const input = document.getElementById('dictSearchInput');
+      if (input) {
+        input.addEventListener('input', (e) => {
+          state.dictSearch = e.target.value;
+          const pos = e.target.selectionStart;
+          renderApp();
+          const nextInput = document.getElementById('dictSearchInput');
+          if (nextInput) {
+            nextInput.focus();
+            nextInput.setSelectionRange(pos, pos);
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-dict-unit]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.dictUnitFilter = btn.dataset.dictUnit;
+          renderApp();
+        });
+      });
+
+      document.querySelectorAll('[data-speak]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          speakEnglish(btn.dataset.speak, parseFloat(btn.dataset.rate || '0.95'), btn);
+        });
+      });
+
+      document.querySelectorAll('[data-bookmark-word]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          toggleHardWord(btn.dataset.bookmarkWord, false);
+          renderApp();
+        });
+      });
+    }
+
+    /* =========================================================================
+       MODÜL 7: AYARLAR MODALI & GLOBAL OLAY DİNLEYİCİLERİ
+       ========================================================================= */
+    function openSettingsModal() {
+      const backdrop = document.getElementById('modalBackdrop');
+      const body = document.getElementById('modalBody');
+      body.innerHTML = `
+        <div class="space-y-3.5 text-sm">
+          <div class="p-3.5 rounded-xl bg-canvas border border-line space-y-1">
+            <p class="font-bold text-ink">iPhone 12'de Uygulama Gibi Kullan</p>
+            <p class="text-xs text-muted leading-relaxed">
+              Safari'de alttaki <strong>Paylaş (↑)</strong> butonuna basıp <strong>"Ana Ekrana Ekle"</strong> dersen tam ekran uygulama gibi açılır. İlerlemen telefonunda otomatik kaydedilir.
+            </p>
+          </div>
+
+          <button type="button" id="btnTestVoice" class="tap-btn w-full h-11 rounded-xl border border-brand-border bg-brand-soft text-brand-dark text-xs font-bold">
+            🔊 İngilizce Sesi Test Et ("Hello, I am ready!")
+          </button>
+
+          <p class="text-[11px] text-muted bg-accent-soft/60 border border-accent/20 rounded-xl px-3 py-2 leading-relaxed">
+            <strong>Ses gelmiyor mu?</strong> iPhone 12'nin sol yanındaki fiziksel sessize alma tuşunu (turuncu çizgi görünmemeli) kontrol et ve telefonun sesini aç.
+          </p>
+
+          <div class="pt-2 border-t border-line">
+            <button type="button" id="btnAskReset" class="tap-btn w-full h-11 rounded-xl border border-err/30 bg-err-soft text-err text-xs font-bold">
+              Tüm İlerlemeyi Sıfırla
+            </button>
+          </div>
+        </div>
+      `;
+      backdrop.classList.remove('hidden');
+
+      document.getElementById('btnTestVoice')?.addEventListener('click', (e) => {
+        if (!state.soundEnabled) {
+          state.soundEnabled = true;
+          saveState();
+          updateHeaderStats();
+        }
+        speakEnglish('Hello! I am ready to learn English.', 0.92, e.currentTarget);
+      });
+
+      document.getElementById('btnAskReset')?.addEventListener('click', () => {
+        body.innerHTML = `
+          <div class="space-y-3">
+            <p class="text-sm text-ink font-semibold">Tüm XP, seri ve tamamlanan dersler sıfırlansın mı?</p>
+            <p class="text-xs text-muted">Bu işlem geri alınamaz.</p>
+            <div class="flex gap-2">
+              <button type="button" id="btnCancelReset" class="tap-btn flex-1 h-11 rounded-xl bg-canvas border border-line text-xs font-bold text-ink">Vazgeç</button>
+              <button type="button" id="btnConfirmReset" class="tap-btn flex-1 h-11 rounded-xl bg-err text-white text-xs font-bold">Evet, Sıfırla</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('btnCancelReset')?.addEventListener('click', closeModal);
+        document.getElementById('btnConfirmReset')?.addEventListener('click', () => {
+          state = { ...DEFAULT_STATE, completedStages: {}, completedDays: {}, hardWords: [] };
+          resetExerciseState();
+          saveState();
+          closeModal();
+          renderApp();
+          showToast('İlerleme sıfırlandı.');
+        });
+      });
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.add('hidden');
+    }
+
+    document.getElementById('btnToggleTheme').addEventListener('click', () => {
+      state.darkMode = !state.darkMode;
+      saveState();
+      applyTheme();
+      showToast(state.darkMode ? 'Karanlık mod açıldı 🌙' : 'Aydınlık mod açıldı ☀️');
+    });
+
+    document.getElementById('btnToggleSound').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      if (!state.soundEnabled && 'speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      saveState();
+      updateHeaderStats();
+      showToast(state.soundEnabled ? 'Ses açıldı 🔊' : 'Sessiz mod açıldı 🔇');
+    });
+
+    document.getElementById('btnTogglePhonetic').addEventListener('click', () => {
+      state.showPhonetic = !state.showPhonetic;
+      saveState();
+      renderApp();
+      showToast(state.showPhonetic ? 'Türkçe okunuş ipuçları açık' : 'Türkçe okunuş ipuçları gizlendi');
+    });
+
+    document.getElementById('btnOpenSettings').addEventListener('click', openSettingsModal);
+    document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+    document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    });
+
+    document.querySelectorAll('.nav-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.tab;
+        state.activeUnitId = null;
+        exerciseState.reviewQuiz = null;
+        saveState();
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+    });
+
+    // Initial boot
+    renderApp();
+  </script>
+</body>
+</html>
